@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { gotoReady } from "./helpers";
 
 test("home page lists categories and searches calculators", async ({
   page,
 }) => {
-  await page.goto("/");
+  await gotoReady(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Financial Calculators/ }).first(),
@@ -23,7 +24,7 @@ test("home page lists categories and searches calculators", async ({
 test("age calculator computes an age against a fixed date", async ({
   page,
 }) => {
-  await page.goto("/age/age-calculator");
+  await gotoReady(page, "/age/age-calculator");
   await expect(page).toHaveTitle(
     /Age Calculator - Calculate Your Exact Age Online/,
   );
@@ -43,7 +44,7 @@ test("age calculator computes an age against a fixed date", async ({
 });
 
 test("percentage calculator validates and calculates", async ({ page }) => {
-  await page.goto("/percentage/percentage-calculator");
+  await gotoReady(page, "/percentage/percentage-calculator");
   await page.getByRole("button", { name: "Calculate" }).click();
   await expect(page.getByText("Percentage (%) is required")).toBeVisible();
 
@@ -55,7 +56,7 @@ test("percentage calculator validates and calculates", async ({ page }) => {
 
 test("theme toggle switches to dark mode and persists", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  await gotoReady(page, "/");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
@@ -63,7 +64,7 @@ test("theme toggle switches to dark mode and persists", async ({ page }) => {
 });
 
 test("unknown pages return 404", async ({ page }) => {
-  const response = await page.goto("/finance/not-a-real-calculator");
+  const response = await gotoReady(page, "/finance/not-a-real-calculator");
   expect(response?.status()).toBe(404);
   await expect(
     page.getByRole("heading", { name: "Page not found" }),

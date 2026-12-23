@@ -62,7 +62,7 @@ describe("calculator registry", () => {
       "Age Calculator",
     );
     expect(getCalculator("finance", "age-calculator")).toBeUndefined();
-    expect(getCalculator("finance", "emi-calculator")).toBeUndefined(); // planned, no page yet
+    expect(getCalculator("finance", "ppf-calculator")).toBeUndefined(); // planned, no page yet
   });
 
   it("builds readable slugs", () => {

@@ -62,7 +62,7 @@ export function ResultPanel({ title, result, error }: ResultPanelProps) {
       aria-labelledby="result-heading"
       aria-live="polite"
       className={cn(
-        "rounded-2xl border p-5 sm:p-6",
+        "self-start rounded-2xl border p-5 sm:p-6",
         result
           ? "border-primary/40 bg-primary-soft"
           : "border-dashed border-border bg-surface-muted",

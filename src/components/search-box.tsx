@@ -58,6 +58,7 @@ export function SearchBox({
       const target = event.target as HTMLElement;
       if (
         event.key !== "/" ||
+        event.defaultPrevented ||
         target.closest("input, textarea, select, [contenteditable]")
       )
         return;

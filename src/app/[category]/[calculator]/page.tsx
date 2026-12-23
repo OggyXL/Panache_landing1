@@ -81,7 +81,7 @@ export default async function CalculatorPage({ params }: Props) {
         <article className="flex flex-col gap-10 lg:col-span-2">
           <section aria-labelledby="about-heading">
             <h2 id="about-heading" className="text-xl font-semibold">
-              About the {calc.title.toLowerCase()}
+              About the {calc.title}
             </h2>
             <p className="mt-3 text-fg-muted">{content.intro}</p>
           </section>

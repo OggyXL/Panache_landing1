@@ -4,6 +4,15 @@ Qalviro (https://qalviro.vercel.app) is a fast, SEO-friendly collection of 200+ 
 
 The product spec and roadmap are in [`feture.txt`](./feture.txt).
 
+## Roadmap status
+
+- [x] **Phase 1, Foundation:** Next.js + TypeScript, design system, header/footer, category navigation, registry, SEO basics
+- [x] **Phase 2, Core calculators:** standard, scientific, percentage, age, date difference and 15 unit converters
+- [x] **Phase 3, Financial calculators:** EMI/loan (5 variants), interest (simple, compound), SIP, lumpsum, FD, RD, GST, income tax, old vs new regime, HRA, in-hand salary, salary converter
+- [ ] Phase 4: Advanced calculators (geometry, statistics, health, distance, education, engineering)
+- [ ] Phase 5: Advanced functionality (favourites, recent calculators, URL sharing, PDF export)
+- [ ] Phase 6: Quality and optimisation
+
 ## Getting started
 
 ```bash
@@ -50,8 +59,10 @@ src/
                                 Badge, Notice, SegmentedControl, Container)
     layout/                     Header, category menu, footer, theme script and toggle
     category-nav.tsx            Category chips on category pages
-    calculator/                 Shared calculator form shell and result panel
-  lib/                          format, validation (Zod), search, seo, site config
+    calculator/                 Shared form shell, result panel, number field, breakdown bar,
+                                data table and useCalculatorForm hook
+  lib/                          format, validation (Zod), search, seo, site config,
+                                expression (safe parser), calendar, local-store, share, money (₹ formatting)
 e2e/                            Playwright tests
 ```
 
@@ -74,6 +85,16 @@ The page, metadata, canonical URL, breadcrumbs, sitemap entry, search entry and 
 - **SEO**: only implemented calculators get pages and sitemap entries. Planned ones are listed as "Coming soon" to avoid thin content. Structured data is limited to genuine `BreadcrumbList` markup.
 - **Privacy**: no calculation data leaves the browser.
 - **Disclaimers**: health and finance categories show a notice on every calculator page (`categories.ts`).
+- **Finance inputs are never stored**: financial calculators keep no history in `localStorage`.
+
+## Updating tax and GST rules (every year)
+
+Indian tax rules live in one place so they cannot silently go stale:
+
+- `src/calculators/income-tax/rules.ts`: financial year label and dates, slabs for both regimes, standard deduction, 87A rebate, surcharge, cess, deduction limits and HRA 50% cities. Currently **FY 2026-27** (Budget 2026 left the FY 2025-26 slabs unchanged).
+- `src/calculators/gst/logic.ts`: GST rate presets (5%, 18% and 40% since 22 September 2025, plus 0%, 0.25% and 3%).
+
+After each Union Budget, update `rules.ts` (including `start`, `end` and `lastReviewed`) and the expected values in `income-tax/logic.test.ts`. Tax pages state the applicable year, and once `end` has passed they show a warning that the rules may be out of date.
 
 ## Brand, SEO and deployment
 

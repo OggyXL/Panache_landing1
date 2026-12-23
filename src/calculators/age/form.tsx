@@ -5,6 +5,7 @@ import { z } from "zod";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { Field, Input } from "@/components/ui/field";
+import { formatLongDate } from "@/lib/calendar";
 import { formatNumber } from "@/lib/format";
 import { dateField, fieldErrors } from "@/lib/validation";
 import type { CalculationResult } from "../types";
@@ -13,16 +14,9 @@ import {
   parseISODate,
   todayCalendarDate,
   toISODate,
-  type CalendarDate,
 } from "./logic";
 
-const longDate = (d: CalendarDate) =>
-  new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(d.year, d.month - 1, d.day)));
+const longDate = formatLongDate;
 
 const plural = (n: number, unit: string) =>
   `${formatNumber(n)} ${unit}${n === 1 ? "" : "s"}`;

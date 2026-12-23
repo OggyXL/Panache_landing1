@@ -1,4 +1,19 @@
 import { ageCalculator } from "./age/definition";
+import { depositCalculators } from "./deposits/definition";
+import { gstCalculator } from "./gst/definition";
+import {
+  hraCalculator,
+  incomeTaxCalculator,
+  regimeComparisonCalculator,
+} from "./income-tax/definition";
+import { interestCalculators } from "./interest/definition";
+import { investmentCalculators } from "./investment/definition";
+import { loanCalculators } from "./loan/definition";
+import { inHandSalaryCalculator, salaryCalculator } from "./salary/definition";
+import { dateDifferenceCalculator } from "./date-difference/definition";
+import { scientificCalculator } from "./scientific/definition";
+import { standardCalculator } from "./standard/definition";
+import { converterDefinitions } from "./unit-converters/definitions";
 import { plannedCalculators } from "./catalogue";
 import { categories } from "./categories";
 import { percentageCalculator } from "./percentage/definition";
@@ -16,8 +31,22 @@ import type {
  * Its "planned" catalogue entry (same slug) is then replaced automatically.
  */
 export const implementedCalculators: CalculatorDefinition[] = [
-  ageCalculator,
+  standardCalculator,
+  scientificCalculator,
   percentageCalculator,
+  ageCalculator,
+  dateDifferenceCalculator,
+  ...converterDefinitions,
+  ...loanCalculators,
+  ...interestCalculators,
+  ...investmentCalculators,
+  ...depositCalculators,
+  gstCalculator,
+  incomeTaxCalculator,
+  regimeComparisonCalculator,
+  hraCalculator,
+  inHandSalaryCalculator,
+  salaryCalculator,
 ];
 
 const implementedBySlug = new Map(
