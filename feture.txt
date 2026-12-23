@@ -1,0 +1,534 @@
+Category 1: Basic Calculator
+
+Calculator	Functionality
+Standard Calculator	Addition, subtraction, multiplication, division
+Percentage Calculator	Calculate percentages
+Fraction Calculator	Add, subtract, multiply fractions
+Decimal Calculator	Decimal operations
+Ratio Calculator	Compare two or more values
+Average Calculator	Calculate average values
+Square Calculator	Calculate square
+Square Root Calculator	Calculate square root
+Cube Calculator	Calculate cube
+Cube Root Calculator	Calculate cube root
+Rounding Calculator	Round decimal numbers
+Prime Number Checker	Check prime numbers
+Factorial Calculator	Calculate factorial
+LCM Calculator	Lowest common multiple
+HCF/GCD Calculator	Highest common factor
+Modulo Calculator	Calculate remainder
+Advanced features:
+- Calculation history.
+- Keyboard support.
+- Copy result.
+- Clear and delete individual entries.
+- Parentheses support.
+- Percentage operations.
+- Dark/light mode.
+
+Category 2: Scientific Calculator
+
+For students, engineers and advanced mathematical calculations.
+Calculator	Functionality
+Scientific Calculator	Advanced mathematical operations
+Trigonometry Calculator	Sin, Cos, Tan
+Inverse Trigonometry	ASIN, ACOS, ATAN
+Logarithm Calculator	Log and natural logarithm
+Exponent Calculator	Power calculations
+Matrix Calculator	Matrix operations
+Complex Number Calculator	Complex arithmetic
+Permutation Calculator	nPr
+Combination Calculator	nCr
+Probability Calculator	Probability calculations
+Equation Solver	Solve mathematical equations
+Quadratic Equation	Solve quadratic equations
+Polynomial Calculator	Polynomial operations
+Derivative Calculator	Differentiation
+Integral Calculator	Integration
+Statistics Calculator	Statistical calculations
+Additional functionality:
+- Degree and radian modes.
+- Mathematical expression input.
+- Scientific notation.
+- Step-by-step solutions where supported.
+- Graph plotting.
+- Calculation precision settings.
+
+Category 3: Age Calculator
+
+This can be one of your most useful and searchable categories.
+Calculator	Functionality
+Age Calculator	Calculate exact age
+Age in Days	Total days lived
+Age in Months	Total months lived
+Age in Hours	Total hours lived
+Age in Minutes	Total minutes lived
+Age in Seconds	Total seconds lived
+Next Birthday Calculator	Days remaining until birthday
+Birthday Calculator	Find birth weekday
+Zodiac Calculator	Determine zodiac sign
+Retirement Age Calculator	Estimated retirement date
+Age Difference Calculator	Difference between two people's ages
+Historical Age Calculator	Age on a past date
+Example input:
+- Date of birth: 15 August 2000
+- Calculate as of: Current date
+Example output:
+- Years: 26
+- Months: 4
+- Days: 8
+- Total days lived.
+- Next birthday countdown.
+- Day of birth.
+The result should use the actual current date, not a hardcoded date.
+
+Category 4: Date and Time Calculator
+
+Calculator	Functionality
+Date Difference	Difference between two dates
+Date Addition	Add days, months, years
+Date Subtraction	Subtract days, months, years
+Days Between Dates	Calculate total days
+Working Days Calculator	Count weekdays
+Business Days Calculator	Exclude weekends and holidays
+Time Duration Calculator	Calculate time difference
+Time Addition	Add hours and minutes
+Time Subtraction	Subtract time
+Countdown Calculator	Countdown to a date
+Week Number Calculator	Find week number
+Leap Year Calculator	Check leap year
+Calendar Calculator	Generate calendar
+Time Zone Converter	Convert time zones
+Important: Include leap-year handling, different month lengths, daylight-saving changes and configurable weekends/holidays.
+
+Category 5: Financial Calculator
+
+One of the most valuable categories for Indian and international users.
+Calculator	Functionality
+EMI Calculator	Monthly loan installment
+Loan Calculator	Loan repayment calculation
+Home Loan Calculator	Housing loan EMI
+Car Loan Calculator	Vehicle loan EMI
+Personal Loan Calculator	Personal loan EMI
+Interest Calculator	Simple and compound interest
+Compound Interest	Interest on accumulated amount
+Simple Interest	Basic interest calculation
+SIP Calculator	Systematic investment plan
+Lumpsum Calculator	One-time investment projection
+FD Calculator	Fixed deposit maturity
+RD Calculator	Recurring deposit maturity
+PPF Calculator	Public provident fund projection
+GST Calculator	GST calculation
+Discount Calculator	Discounted price
+Profit and Loss Calculator	Business profit/loss
+Margin Calculator	Profit margin
+Break-Even Calculator	Break-even point
+Salary Calculator	Salary breakdown
+Inflation Calculator	Inflation-adjusted value
+CAGR Calculator	Compound annual growth rate
+ROI Calculator	Return on investment
+Currency Calculator	Currency conversion
+Indian-specific financial calculators:
+- GST calculator: 0%, 5%, 12%, 18%, 28%.
+- GST inclusive/exclusive calculations.
+- CGST, SGST and IGST split.
+- HRA calculator.
+- Income tax calculator.
+- Old vs new tax regime comparison.
+- EPF calculator.
+- Gratuity calculator.
+- Professional tax calculator.
+- TDS calculator.
+- In-hand salary calculator.
+- Leave encashment calculator.
+Tax calculators must clearly display the applicable financial year and keep tax rules updated. Don't present outdated tax slabs as current.
+
+Category 6: Unit Converter
+
+Converter	Units
+Length Converter	mm, cm, m, km, inch, feet, mile
+Weight Converter	mg, g, kg, tonne, pound
+Temperature Converter	Celsius, Fahrenheit, Kelvin
+Area Converter	Square metre, acre, hectare
+Volume Converter	Litre, ml, gallon
+Speed Converter	km/h, mph, m/s
+Time Converter	Seconds, minutes, hours, days
+Data Storage Converter	KB, MB, GB, TB
+Pressure Converter	Pascal, bar, PSI
+Energy Converter	Joule, calorie, kWh
+Power Converter	Watt, kilowatt, horsepower
+Force Converter	Newton, kilonewton
+Angle Converter	Degree, radian
+Frequency Converter	Hz, kHz, MHz, GHz
+Fuel Economy Converter	km/L, MPG
+Include:
+- Instant conversion.
+- Swap units.
+- Conversion formula.
+- Conversion history.
+- Precision selection.
+
+Category 7: Distance and Travel Calculator
+
+Calculator	Functionality
+Distance Calculator	Distance between two coordinates
+Straight Line Distance	Direct geographical distance
+Driving Distance	Road distance (requires routing data)
+Walking Distance	Walking route distance (requires routing data)
+Speed Calculator	Speed = Distance / Time
+Travel Time Calculator	Estimated travel duration
+Fuel Cost Calculator	Fuel expense
+Fuel Consumption	Average fuel efficiency
+Mileage Calculator	Vehicle mileage
+Trip Cost Calculator	Overall travel cost
+Pace Calculator	Running pace
+Running Distance Calculator	Distance from speed and time
+Implementation distinction: Straight-line distance can be calculated offline using the Haversine formula. Real road distance and live route estimates require external routing data or a routing service.
+
+Category 8: Health and Fitness Calculator
+
+Calculator	Functionality
+BMI Calculator	Body mass index
+BMR Calculator	Basal metabolic rate
+TDEE Calculator	Daily energy expenditure
+Calorie Calculator	Daily calorie estimate
+Ideal Weight Calculator	Estimated healthy weight range
+Body Fat Calculator	Body fat estimate
+Waist-to-Height Ratio	Health screening ratio
+Water Intake Calculator	Daily hydration estimate
+Protein Calculator	Daily protein estimate
+Macro Calculator	Protein, fat, carbohydrates
+Heart Rate Calculator	Target heart rate
+Pace Calculator	Exercise pace
+Include a clear health disclaimer. Results should be informational estimates, not medical diagnoses or treatment recommendations.
+
+
+Category 9: Math and Geometry Calculator
+Calculator	Functionality
+Area Calculator	Different geometric shapes
+Perimeter Calculator	Shape perimeter
+Circle Calculator	Radius, diameter, circumference
+Triangle Calculator	Area and perimeter
+Rectangle Calculator	Area and perimeter
+Square Calculator	Area and perimeter
+Trapezoid Calculator	Area
+Polygon Calculator	Area and perimeter
+Volume Calculator	3D shapes
+Cylinder Calculator	Volume and surface area
+Cone Calculator	Volume and surface area
+Sphere Calculator	Volume and surface area
+Pythagorean Calculator	Find missing sides
+Slope Calculator	Calculate line slope
+Coordinate Calculator	Distance between coordinates
+Surface Area Calculator	3D surface calculations
+
+
+Category 10: Statistics Calculator
+Calculator	Functionality
+Mean Calculator	Arithmetic mean
+Median Calculator	Middle value
+Mode Calculator	Most frequent value
+Standard Deviation	Data dispersion
+Variance Calculator	Variance
+Range Calculator	Maximum minus minimum
+Quartile Calculator	Q1, Q2, Q3
+Percentile Calculator	Percentile value
+Z-Score Calculator	Standard score
+Correlation Calculator	Correlation coefficient
+Regression Calculator	Regression analysis
+
+
+Category 11: Percentage and Ratio Calculator
+Calculator	Functionality
+Percentage Calculator	X% of Y
+Percentage Increase	Increase percentage
+Percentage Decrease	Decrease percentage
+Percentage Difference	Difference in percentage
+Percentage Change	Change between values
+Ratio Simplifier	Simplify ratio
+Ratio Calculator	Compare quantities
+Proportion Calculator	Solve proportions
+Fraction to Percentage	Convert fractions
+Percentage to Decimal	Convert percentage
+Markup Calculator	Selling price markup
+Discount Percentage	Discount calculation
+
+
+Category 12: Education and Student Calculator
+Calculator	Functionality
+GPA Calculator	Grade point average
+CGPA Calculator	Cumulative GPA
+Percentage to CGPA	Convert percentage
+CGPA to Percentage	Convert CGPA
+Marks Percentage	Exam percentage
+Grade Calculator	Calculate grades
+Attendance Calculator	Attendance percentage
+Required Attendance	Classes needed for eligibility
+Exam Score Calculator	Required marks
+Weighted Average	Weighted marks
+Study Time Calculator	Study duration planning
+Support configurable grading systems because different universities and institutions use different formulas.
+
+
+Category 13: Business and Marketing Calculator
+Calculator	Functionality
+Profit Calculator	Business profit
+Loss Calculator	Business loss
+Revenue Calculator	Total revenue
+Markup Calculator	Product markup
+Margin Calculator	Profit margin
+Break-Even Calculator	Break-even quantity
+Commission Calculator	Sales commission
+VAT Calculator	VAT calculation
+GST Calculator	Goods and services tax
+Sales Tax Calculator	Sales tax
+Invoice Calculator	Invoice total
+Payroll Calculator	Salary and deductions
+Overtime Calculator	Overtime pay
+Hourly Wage Calculator	Hourly salary
+Percentage Commission	Commission percentage
+
+Category 14: Construction and Engineering Calculator
+Calculator	Functionality
+Concrete Calculator	Concrete quantity
+Brick Calculator	Number of bricks
+Cement Calculator	Cement requirement
+Sand Calculator	Sand quantity
+Tile Calculator	Tile requirements
+Paint Calculator	Paint requirements
+Flooring Calculator	Floor area
+Roofing Calculator	Roof area
+Steel Weight Calculator	Steel weight
+Pipe Volume Calculator	Pipe capacity
+Electrical Calculator	Voltage, current, resistance
+Ohm's Law Calculator	V = IR
+Watt Calculator	Electrical power
+Pressure Calculator	Pressure calculations
+
+
+Category 15: Digital and Computer Calculator
+Calculator	Functionality
+Binary Calculator	Binary operations
+Decimal to Binary	Number conversion
+Binary to Decimal	Number conversion
+Hexadecimal Converter	Hex conversion
+Octal Converter	Octal conversion
+ASCII Converter	ASCII values
+Data Size Calculator	File size calculations
+Download Time Calculator	Download duration
+Upload Time Calculator	Upload duration
+Bandwidth Calculator	Bandwidth requirements
+IP Subnet Calculator	Subnet calculations
+Bitwise Calculator	Bitwise operations
+Base Converter	Convert numerical bases
+
+
+Category 16: Other Useful Calculators
+Calculator	Functionality
+Random Number Generator	Generate random numbers
+Dice Roller	Roll virtual dice
+Age Difference	Difference in ages
+Anniversary Calculator	Anniversary dates
+Wedding Countdown	Days until wedding
+Event Countdown	Countdown to event
+Work Hours Calculator	Calculate working hours
+Overtime Calculator	Calculate overtime
+Sleep Duration Calculator	Calculate sleep duration
+Tip Calculator	Calculate tips
+Split Bill Calculator	Divide bills
+Electricity Bill Calculator	Electricity expense
+Water Bill Calculator	Water usage cost
+Savings Goal Calculator	Savings target
+Percentage Split	Divide values proportionally
+
+Every calculator should include
+1. Calculator title.
+2. Short description.
+3. Input fields.
+4. Input validation.
+5. Calculate button.
+6. Reset button.
+7. Result section.
+8. Formula explanation.
+9. Calculation steps (where possible).
+10. Copy result.
+11. Share result.
+12. Download result as PDF (optional).
+13. Related calculators.
+14. Frequently asked questions.
+
+6. Important advanced website features
+These features will make your website much better than a basic calculator collection.
+Feature	Description	Priority
+Global calculator search	Search all calculators	Must have
+Category filtering	Filter calculators by category	Must have
+Calculation history	Store previous calculations locally	Must have
+Keyboard support	Use keyboard for calculations	Must have
+Dark/light mode	Theme switching	Must have
+Favorites	Save favorite calculators	Must have
+Copy result	Copy calculated output	Must have
+Responsive design	Mobile, tablet, desktop	Must have
+Recent calculators	Recently visited tools	High
+Calculation explanation	Show formulas and steps	High
+Related calculators	Suggest relevant tools	High
+URL-based input sharing	Share calculations through URL	High
+Export PDF	Download results	Medium
+Export CSV	Export supported calculation data	Medium
+Voice input	Enter numbers using speech	Medium
+Calculator comparison	Compare multiple results	Medium
+PWA support	Install as an app	Medium
+Offline functionality	Use calculators without internet after caching	Medium
+Advanced search functionality
+Search should support:
+- Exact calculator names.
+- Partial calculator names.
+- Keywords.
+- Synonyms.
+- Category names.
+For example:
+
+Searching loan should show:
+- EMI Calculator.
+- Home Loan Calculator.
+- Car Loan Calculator.
+- Personal Loan Calculator.
+- Loan Eligibility Calculator.
+Searching birthday should show:
+- Age Calculator.
+- Birthday Calculator.
+- Next Birthday Calculator.
+- Age Difference Calculator.
+
+Searching birthday should show:
+- Age Calculator.
+- Birthday Calculator.
+- Next Birthday Calculator.
+- Age Difference Calculator.
+Calculation history
+Use localStorage or IndexedDB.
+
+Provide:
+- Clear all history.
+- Delete individual records.
+- Reopen previous calculation.
+- Search history.
+- Favorite calculations.
+Keep history on the user's device. Do not store sensitive financial or health inputs unnecessarily.
+
+SEO implementation strategy
+Since you are building a calculator website, SEO should be one of the primary considerations.
+
+Every calculator needs its own indexable page.
+
+Every calculator page needs
+- Unique SEO title.
+- Unique meta description.
+- Canonical URL.
+- One clear H1.
+- Relevant calculator description.
+- Explanation of the formula.
+- Example calculation.
+- Frequently asked questions.
+- Internal links.
+- Open Graph metadata.
+
+SEO title:
+
+Age Calculator - Calculate Your Exact Age Online
+
+Meta description:
+
+Calculate your exact age in years, months and days using our free online age calculator. Find your next birthday and total days lived instantly.
+Technical SEO
+Implement:
+1. sitemap.xml
+2. robots.txt
+3. Canonical URLs.
+4. Breadcrumb navigation.
+5. Semantic HTML.
+6. Fast loading.
+7. Optimized images.
+8. Mobile-friendly layout.
+9. Proper 404 page.
+10. Google Search Console integration.
+Use structured data only when the page genuinely qualifies for the relevant schema type. Do not add fake ratings or FAQ markup simply to try to obtain rich results.
+10. Testing and accuracy
+A calculator website is only useful if its results are correct.
+
+I recommend using Vitest for calculation functions and Playwright for complete browser testing.
+Unit testing
+Test:
+- Normal inputs.
+- Zero values.
+- Negative values.
+- Decimal values.
+- Very large values.
+- Empty inputs.
+- Invalid inputs.
+- Boundary conditions.
+- Date and leap-year scenarios.
+
+11. Development roadmap
+I recommend implementing this project in phases rather than trying to create all 150+ calculators together.
+Implementation roadmap
+1. Phase 1 – Project foundation
+   Essential
+   - Next.js and TypeScript setup.
+   - UI design system.
+   - Header and footer.
+   - Homepage.
+   - Category navigation.
+   - Calculator registry.
+2. Phase 2 – Core calculators
+   - Basic calculator.
+   - Scientific calculator.
+   - Percentage calculator.
+   - Age calculator.
+   - Date difference calculator.
+   - Unit converters.
+3. Phase 3 – Financial calculators
+   - EMI.
+   - GST.
+   - Interest.
+   - SIP.
+   - FD/RD.
+   - Salary.
+   - Tax calculators.
+4. Phase 4 – Advanced calculators
+   - Geometry.
+   - Statistics.
+   - Health.
+   - Distance.
+   - Education.
+   - Engineering.
+5. Phase 5 – Advanced functionality
+   - Search.
+   - History.
+   - Favorites.
+   - Sharing.
+   - PDF export.
+   - Keyboard shortcuts.
+6. Phase 6 – Quality and optimization
+   - Unit tests.
+   - Playwright.
+   - SEO.
+   - Accessibility.
+   - Performance.
+   - Static deployment.
+
+   12. Important implementation rules
+I would establish these rules before starting development:
+Area	Rule
+Architecture	Modular and reusable
+Calculations	Separate pure functions
+API	No API dependency for core calculations
+Storage	LocalStorage/IndexedDB
+Forms	Reusable input components
+Validation	Zod
+Performance	Lazy load advanced calculator modules
+SEO	Static generation
+Accessibility	Keyboard and screen-reader support
+Testing	Test every formula
+Precision	Correct decimal and date handling
+Security	Never evaluate arbitrary user input with JavaScript eval()
+Privacy	Keep calculations local wherever possible
