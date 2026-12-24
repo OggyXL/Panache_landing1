@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories, categoryHref } from "@/calculators/categories";
 import { Container } from "@/components/ui/container";
+import { ShortcutsButton } from "./keyboard-shortcuts";
 import { infoPages } from "@/lib/pages";
 import { siteConfig } from "@/lib/site";
 
@@ -37,6 +38,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/saved" className="hover:text-fg">
+                  Your calculators
+                </Link>
+              </li>
+              <li>
+                <ShortcutsButton className="inline-flex items-center gap-1.5 hover:text-fg" />
+              </li>
             </ul>
           </nav>
         </div>

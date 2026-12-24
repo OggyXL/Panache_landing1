@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { searchCalculators } from "@/lib/search";
+import {
+  browseCalculators,
+  countByCategory,
+  searchCalculators,
+} from "@/lib/search";
 import { toSlug } from "./catalogue";
 import { categories } from "./categories";
 import { calculatorForms } from "./forms";
@@ -49,9 +53,10 @@ describe("calculator registry", () => {
 
   it("has complete SEO content for implemented calculators", () => {
     for (const c of implementedCalculators) {
-      expect(c.seo.title.length, c.slug).toBeLessThanOrEqual(65);
+      // Google shows about 60 characters; the " | Qalviro" suffix may be cut.
+      expect(c.seo.title.length, c.slug).toBeLessThanOrEqual(60);
       expect(c.seo.metaDescription.length, c.slug).toBeGreaterThan(70);
-      expect(c.seo.metaDescription.length, c.slug).toBeLessThanOrEqual(170);
+      expect(c.seo.metaDescription.length, c.slug).toBeLessThanOrEqual(160);
       expect(c.content.formulas.length).toBeGreaterThan(0);
       expect(c.content.faq.length).toBeGreaterThan(0);
     }
@@ -122,5 +127,25 @@ describe("search ranking", () => {
     expect(results[0].title).toBe("Age Calculator");
     const firstPlanned = results.findIndex((r) => !r.available);
     expect(results.slice(firstPlanned).every((r) => !r.available)).toBe(true);
+  });
+});
+
+describe("search page browsing", () => {
+  const index = buildSearchIndex();
+
+  it("lists a whole category when there is no query", () => {
+    const geometry = browseCalculators(index, "", "geometry");
+    expect(geometry.length).toBeGreaterThan(10);
+    expect(geometry.every((d) => d.category === "geometry")).toBe(true);
+    expect(browseCalculators(index, "")).toHaveLength(index.length);
+  });
+
+  it("filters matches by category and counts them per category", () => {
+    const all = browseCalculators(index, "area");
+    const counts = countByCategory(index, "area");
+    const inGeometry = browseCalculators(index, "area", "geometry");
+    expect(inGeometry.length).toBe(counts.get("geometry"));
+    expect(inGeometry.length).toBeLessThan(all.length);
+    expect([...counts.values()].reduce((a, b) => a + b, 0)).toBe(all.length);
   });
 });

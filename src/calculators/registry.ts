@@ -1,4 +1,10 @@
 import { ageCalculator } from "./age/definition";
+import { constructionCalculators } from "./construction/definitions";
+import { educationCalculators } from "./education/definitions";
+import { geometryCalculators } from "./geometry/definitions";
+import { healthCalculators } from "./health/definitions";
+import { statisticsCalculators } from "./statistics/definitions";
+import { travelCalculators } from "./travel/definitions";
 import { depositCalculators } from "./deposits/definition";
 import { gstCalculator } from "./gst/definition";
 import {
@@ -47,6 +53,12 @@ export const implementedCalculators: CalculatorDefinition[] = [
   hraCalculator,
   inHandSalaryCalculator,
   salaryCalculator,
+  ...geometryCalculators,
+  ...statisticsCalculators,
+  ...healthCalculators,
+  ...travelCalculators,
+  ...educationCalculators,
+  ...constructionCalculators,
 ];
 
 const implementedBySlug = new Map(

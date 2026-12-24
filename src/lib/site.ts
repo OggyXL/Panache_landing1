@@ -7,7 +7,7 @@ export const siteConfig = {
   shortName: "Qalviro",
   tagline: "Free Online Calculators",
   description:
-    "Qalviro offers free, fast and accurate online calculators for maths, finance, age, dates, health, unit conversions and more. Every calculation runs privately in your browser.",
+    "Free, fast and accurate online calculators for maths, finance, age, dates, health, unit conversions and more. Every calculation runs privately in your browser.",
   /**
    * Canonical origin. Always the production domain (even on Vercel preview
    * deployments) so search engines never index preview URLs.

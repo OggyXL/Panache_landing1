@@ -23,7 +23,7 @@ export const scientificCalculator: CalculatorDefinition = {
   seo: {
     title: "Scientific Calculator Online - Sin, Cos, Tan, Log, Powers",
     metaDescription:
-      "Free scientific calculator with sin, cos, tan, inverse trig, log, ln, powers, roots, factorials, π and e. Degree and radian modes, precision control and history.",
+      "Free scientific calculator with sin, cos, tan, inverse trig, log, ln, powers, roots, factorials, π and e. Degree and radian modes, precision and history.",
   },
   content: {
     intro:

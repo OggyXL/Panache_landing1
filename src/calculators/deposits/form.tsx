@@ -6,6 +6,7 @@ import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import { useShareableForm } from "@/components/calculator/use-shareable";
 import { Field, Select } from "@/components/ui/field";
 import { formatNumber } from "@/lib/format";
 import { formatINR } from "@/lib/money";
@@ -112,10 +113,12 @@ export default function DepositForm({ kind }: { kind: Kind }) {
   }
 
   const r = form.result;
+  const share = useShareableForm(form, empty, calculate);
+
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <CalculatorForm onCalculate={calculate} onReset={() => form.reset()}>
+        <CalculatorForm onCalculate={share.submit} onReset={() => form.reset()}>
           <NumberField
             id="amount"
             label={isFd ? "Deposit amount" : "Monthly deposit"}
@@ -171,6 +174,7 @@ export default function DepositForm({ kind }: { kind: Kind }) {
           title={isFd ? "FD Calculator" : "RD Calculator"}
           result={r?.view ?? null}
           error={form.error}
+          inputs={share.inputs}
         />
       </div>
       {r && (

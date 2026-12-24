@@ -7,6 +7,7 @@ import { DataTable } from "@/components/calculator/data-table";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import { oneOf, useShareableForm } from "@/components/calculator/use-shareable";
 import { Field, Select } from "@/components/ui/field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { formatINR, formatPercent } from "@/lib/money";
@@ -189,12 +190,27 @@ export default function IncomeTaxForm({ view }: { view: "tax" | "compare" }) {
   }
 
   const r = form.result;
+  const share = useShareableForm(form, empty, calculate, {
+    capture: () => ({ regime, age }),
+    restore: (inputs) => {
+      const r = oneOf(inputs.regime, ["new", "old"] as const);
+      const a = oneOf(inputs.age, [
+        "below60",
+        "senior",
+        "superSenior",
+      ] as const);
+      if (r) setRegime(r);
+      if (a) setAge(a);
+      return Boolean(r || a);
+    },
+  });
+
   return (
     <div className="flex flex-col gap-6">
       <TaxYearNotice />
       <div className="grid gap-6 lg:grid-cols-2">
         <CalculatorForm
-          onCalculate={calculate}
+          onCalculate={share.submit}
           onReset={() => {
             form.reset();
             setAge("below60");
@@ -277,6 +293,7 @@ export default function IncomeTaxForm({ view }: { view: "tax" | "compare" }) {
           }
           result={r?.view ?? null}
           error={form.error}
+          inputs={share.inputs}
         />
       </div>
 

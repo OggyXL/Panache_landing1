@@ -6,6 +6,7 @@ import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import { oneOf, useShareableForm } from "@/components/calculator/use-shareable";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { formatINR } from "@/lib/money";
 import { numberField } from "@/lib/validation";
@@ -71,10 +72,21 @@ export default function GstForm() {
   }
 
   const clear = () => form.clearResult();
+  const share = useShareableForm(form, empty, calculate, {
+    capture: () => ({ mode, supply }),
+    restore: (inputs) => {
+      const m = oneOf(inputs.mode, ["exclusive", "inclusive"] as const);
+      const s = oneOf(inputs.supply, ["intra", "inter"] as const);
+      if (m) setMode(m);
+      if (s) setSupply(s);
+      return Boolean(m || s);
+    },
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <CalculatorForm
-        onCalculate={calculate}
+        onCalculate={share.submit}
         onReset={() => {
           form.reset();
           setMode("exclusive");
@@ -147,6 +159,7 @@ export default function GstForm() {
         title="GST Calculator"
         result={form.result}
         error={form.error}
+        inputs={share.inputs}
       />
     </div>
   );

@@ -7,6 +7,7 @@ export function buildSearchIndex(): SearchDocument[] {
   return allCalculators.map((c) => ({
     slug: c.slug,
     title: c.title,
+    description: c.description,
     href: calculatorHref(c),
     category: c.category,
     categoryTitle: getCategory(c.category)?.title ?? c.category,

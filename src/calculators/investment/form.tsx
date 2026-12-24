@@ -7,6 +7,7 @@ import { DataTable } from "@/components/calculator/data-table";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import { useShareableForm } from "@/components/calculator/use-shareable";
 import { formatINR, inWords } from "@/lib/money";
 import { numberField } from "@/lib/validation";
 import type { CalculationResult } from "../types";
@@ -82,10 +83,12 @@ export default function InvestmentForm({ kind }: { kind: Kind }) {
   }
 
   const r = form.result;
+  const share = useShareableForm(form, empty, calculate);
+
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <CalculatorForm onCalculate={calculate} onReset={() => form.reset()}>
+        <CalculatorForm onCalculate={share.submit} onReset={() => form.reset()}>
           <NumberField
             id="amount"
             label={isSip ? "Monthly investment" : "Total investment"}
@@ -121,6 +124,7 @@ export default function InvestmentForm({ kind }: { kind: Kind }) {
           title={isSip ? "SIP Calculator" : "Lumpsum Calculator"}
           result={r?.view ?? null}
           error={form.error}
+          inputs={share.inputs}
         />
       </div>
       {r && (

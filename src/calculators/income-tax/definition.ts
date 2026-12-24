@@ -118,7 +118,7 @@ export const regimeComparisonCalculator: CalculatorDefinition = {
   status: "available",
   seo: {
     title: `Old vs New Tax Regime Calculator ${fy}`,
-    metaDescription: `Compare income tax under the old and new regimes for ${fy}. Enter your salary and deductions to see both tax amounts side by side and which regime saves more.`,
+    metaDescription: `Compare income tax under the old and new regimes for ${fy}. Enter salary and deductions to see both amounts side by side and which saves more.`,
   },
   content: {
     intro:

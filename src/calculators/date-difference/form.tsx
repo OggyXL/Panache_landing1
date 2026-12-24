@@ -4,6 +4,12 @@ import { useState } from "react";
 import { z } from "zod";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { ResultPanel } from "@/components/calculator/result-panel";
+import {
+  flag,
+  pickInputs,
+  readFlag,
+  useShareable,
+} from "@/components/calculator/use-shareable";
 import { Field, Input } from "@/components/ui/field";
 import {
   formatLongDate,
@@ -90,10 +96,22 @@ export default function DateDifferenceForm() {
 
   const today = () => toISODate(todayCalendarDate());
 
+  const share = useShareable({
+    capture: () => ({ ...values, includeEnd: flag(includeEnd) }),
+    restore: (inputs) => {
+      const next = pickInputs({ start: "", end: "" }, inputs);
+      const inclusive = readFlag(inputs.includeEnd);
+      if (next) setValues(next);
+      if (inclusive !== undefined) setIncludeEnd(inclusive);
+      return next !== null;
+    },
+    calculate,
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <CalculatorForm
-        onCalculate={calculate}
+        onCalculate={share.submit}
         onReset={reset}
         submitLabel="Calculate difference"
       >
@@ -136,7 +154,11 @@ export default function DateDifferenceForm() {
           Include the end date (add 1 day)
         </label>
       </CalculatorForm>
-      <ResultPanel title="Date Difference Calculator" result={result} />
+      <ResultPanel
+        title="Date Difference Calculator"
+        result={result}
+        inputs={share.inputs}
+      />
     </div>
   );
 }

@@ -1,7 +1,17 @@
 "use client";
 
-import { ArrowLeftRight, Check, Copy, History, Trash2, X } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Check,
+  Copy,
+  History,
+  Link2,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { useCalculatorInfo } from "@/components/calculator/calculator-context";
+import { oneOf, useShareable } from "@/components/calculator/use-shareable";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
@@ -11,7 +21,9 @@ import {
   useLocalStore,
   type LocalStore,
 } from "@/lib/local-store";
+import { shareHref } from "@/lib/history";
 import { copyText } from "@/lib/share";
+import { useShortcut } from "@/lib/shortcuts";
 import {
   convert,
   formulaFor,
@@ -80,6 +92,8 @@ export default function UnitConverterForm({
   const [to, setTo] = useState(quantity.defaultTo);
   const [precision, setPrecision] = useState("auto");
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const info = useCalculatorInfo();
   const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const fromUnit = getUnit(quantity, from);
@@ -158,6 +172,42 @@ export default function UnitConverterForm({
       setTimeout(() => setCopied(false), 1500);
     }
   }
+
+  // Conversions are live, so a link only needs to restore the fields.
+  const unitIds = quantity.units.map((u) => u.id);
+  useShareable({
+    capture: () => ({}),
+    restore: (inputs) => {
+      const f = oneOf(inputs.from, unitIds);
+      const t = oneOf(inputs.to, unitIds);
+      const p = oneOf(
+        inputs.precision,
+        PRECISIONS.map((x) => x.value),
+      );
+      if (inputs.value !== undefined) setRaw(inputs.value);
+      if (f) setFrom(f);
+      if (t) setTo(t);
+      if (p) setPrecision(p);
+      return false;
+    },
+    calculate: () => undefined,
+  });
+
+  async function copyLink() {
+    if (!info) return;
+    const inputs = { value: raw.trim(), from, to };
+    const href = shareHref(
+      info.href,
+      precision === "auto" ? inputs : { ...inputs, precision },
+    );
+    if (await copyText(new URL(href, window.location.origin).href)) {
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 1500);
+    }
+  }
+
+  useShortcut("copy-result", copyResult);
+  useShortcut("share-result", copyLink);
 
   const unitOptions = quantity.units.map((u) => (
     <option key={u.id} value={u.id}>
@@ -263,19 +313,35 @@ export default function UnitConverterForm({
             </p>
           )}
         </div>
-        <Field id="precision" label="Precision" className="w-40">
-          <Select
-            id="precision"
-            value={precision}
-            onChange={(e) => setPrecision(e.target.value)}
+        <div className="flex flex-wrap items-end gap-3">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={copyLink}
+            title="Copy a link to this conversion (L)"
+            className="h-11"
           >
-            {PRECISIONS.map((p) => (
-              <option key={p.value} value={p.value}>
-                {p.label}
-              </option>
-            ))}
-          </Select>
-        </Field>
+            {linkCopied ? (
+              <Check className="size-4" aria-hidden="true" />
+            ) : (
+              <Link2 className="size-4" aria-hidden="true" />
+            )}
+            {linkCopied ? "Link copied" : "Copy link"}
+          </Button>
+          <Field id="precision" label="Precision" className="w-40">
+            <Select
+              id="precision"
+              value={precision}
+              onChange={(e) => setPrecision(e.target.value)}
+            >
+              {PRECISIONS.map((p) => (
+                <option key={p.value} value={p.value}>
+                  {p.label}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        </div>
       </div>
 
       {quantity.note && (

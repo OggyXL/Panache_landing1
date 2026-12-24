@@ -1,12 +1,14 @@
 import { Keyboard, ListChecks, ShieldCheck, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { categoryHref } from "@/calculators/categories";
+import { calculatorLookup } from "@/calculators/lookup";
 import { categoryStats, implementedCalculators } from "@/calculators/registry";
 import { CalculatorCard } from "@/components/calculator-card";
 import { CategoryIcon } from "@/components/category-icon";
 import { JsonLd } from "@/components/json-ld";
 import { SearchBox } from "@/components/search-box";
 import { Container } from "@/components/ui/container";
+import { YourCalculators } from "@/components/your-calculators";
 import { siteConfig } from "@/lib/site";
 
 const features = [
@@ -28,7 +30,7 @@ const features = [
   {
     icon: Keyboard,
     title: "Keyboard friendly",
-    text: "Press / to search, Enter to calculate and Esc to reset.",
+    text: "Press / to search, Enter to calculate, Esc to reset and ? for every shortcut.",
   },
 ];
 
@@ -45,6 +47,14 @@ export default function HomePage() {
           name: siteConfig.name,
           url: siteConfig.url,
           description: siteConfig.description,
+          potentialAction: {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: `${siteConfig.url}/search?q={search_term_string}`,
+            },
+            "query-input": "required name=search_term_string",
+          },
         }}
       />
       <section className="border-b border-border bg-surface">
@@ -67,6 +77,7 @@ export default function HomePage() {
       </section>
 
       <Container className="py-12">
+        <YourCalculators lookup={calculatorLookup()} />
         <section aria-labelledby="popular-heading">
           <h2 id="popular-heading" className="text-xl font-semibold">
             Available now

@@ -7,6 +7,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
 import { searchCalculators, type SearchDocument } from "@/lib/search";
+import { isTyping } from "@/lib/shortcuts";
 
 let indexPromise: Promise<SearchDocument[]> | null = null;
 
@@ -51,19 +52,18 @@ export function SearchBox({
     if (!index) loadIndex().then(setIndex, () => undefined);
   }
 
-  // "/" focuses the search box from anywhere on the page.
+  // "/" (outside text fields) and Ctrl/Cmd+K (anywhere) focus the search box.
   useEffect(() => {
     if (!autoFocusShortcut) return;
     function onKey(event: KeyboardEvent) {
-      const target = event.target as HTMLElement;
-      if (
-        event.key !== "/" ||
-        event.defaultPrevented ||
-        target.closest("input, textarea, select, [contenteditable]")
-      )
-        return;
+      const commandK =
+        (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+      const slash =
+        event.key === "/" && !event.defaultPrevented && !isTyping(event.target);
+      if (!commandK && !slash) return;
       event.preventDefault();
       inputRef.current?.focus();
+      inputRef.current?.select();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -84,13 +84,20 @@ export function SearchBox({
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
-    } else if (event.key === "Enter" && results[active]) {
+    } else if (event.key === "Enter") {
       event.preventDefault();
-      go(results[active]);
+      if (results[active]?.available) go(results[active]);
+      else if (query.trim()) showAll();
     } else if (event.key === "Escape") {
       setOpen(false);
       inputRef.current?.blur();
     }
+  }
+
+  function showAll() {
+    setOpen(false);
+    router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+    setQuery("");
   }
 
   const showList = open && query.trim().length > 0;
@@ -190,6 +197,20 @@ export function SearchBox({
               )}
             </li>
           ))}
+          {index && (
+            <li role="presentation" className="border-t border-border">
+              <Link
+                href={`/search?q=${encodeURIComponent(query.trim())}`}
+                onClick={() => {
+                  setOpen(false);
+                  setQuery("");
+                }}
+                className="block rounded-lg px-3 py-2 text-sm text-primary hover:bg-surface-muted"
+              >
+                See all results for &ldquo;{query.trim()}&rdquo;
+              </Link>
+            </li>
+          )}
         </ul>
       )}
     </div>

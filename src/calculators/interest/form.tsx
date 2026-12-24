@@ -8,6 +8,7 @@ import { DataTable } from "@/components/calculator/data-table";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import { oneOf, useShareableForm } from "@/components/calculator/use-shareable";
 import { Field, Select } from "@/components/ui/field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { formatNumber } from "@/lib/format";
@@ -109,10 +110,21 @@ export default function InterestForm({ mode: fixed }: { mode?: Mode }) {
   }
 
   const r = form.result;
+  const share = useShareableForm(form, empty, calculate, {
+    capture: (): Record<string, string> => (fixed ? {} : { mode }),
+    restore: (inputs) => {
+      const m = fixed
+        ? undefined
+        : oneOf(inputs.mode, ["simple", "compound"] as const);
+      if (m) setMode(m);
+      return Boolean(m);
+    },
+  });
+
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-2">
-        <CalculatorForm onCalculate={calculate} onReset={() => form.reset()}>
+        <CalculatorForm onCalculate={share.submit} onReset={() => form.reset()}>
           {!fixed && (
             <SegmentedControl
               name="interest-type"
@@ -167,6 +179,7 @@ export default function InterestForm({ mode: fixed }: { mode?: Mode }) {
           title={mode === "simple" ? "Simple Interest" : "Compound Interest"}
           result={r?.view ?? null}
           error={form.error}
+          inputs={share.inputs}
         />
       </div>
       {r && (

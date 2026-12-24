@@ -4,6 +4,11 @@ import { useState } from "react";
 import { z } from "zod";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { ResultPanel } from "@/components/calculator/result-panel";
+import {
+  oneOf,
+  pickInputs,
+  useShareable,
+} from "@/components/calculator/use-shareable";
 import { Field, Input } from "@/components/ui/field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { formatNumber } from "@/lib/format";
@@ -100,9 +105,21 @@ export default function PercentageForm() {
     }
   }
 
+  const share = useShareable({
+    capture: () => ({ mode, ...values }),
+    restore: (inputs) => {
+      const m = oneOf(inputs.mode, Object.keys(modes) as PercentageMode[]);
+      const next = pickInputs(empty, inputs);
+      if (m) setMode(m);
+      if (next) setValues(next);
+      return next !== null;
+    },
+    calculate,
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <CalculatorForm onCalculate={calculate} onReset={reset}>
+      <CalculatorForm onCalculate={share.submit} onReset={reset}>
         <SegmentedControl
           name="mode"
           legend="Calculation type"
@@ -140,6 +157,7 @@ export default function PercentageForm() {
         title="Percentage Calculator"
         result={result}
         error={error}
+        inputs={share.inputs}
       />
     </div>
   );

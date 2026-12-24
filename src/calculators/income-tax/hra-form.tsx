@@ -6,6 +6,12 @@ import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import {
+  flag,
+  oneOf,
+  readFlag,
+  useShareableForm,
+} from "@/components/calculator/use-shareable";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { formatINR } from "@/lib/money";
 import { numberField } from "@/lib/validation";
@@ -60,12 +66,23 @@ export default function HraForm() {
     });
   }
 
+  const share = useShareableForm(form, empty, calculate, {
+    capture: () => ({ metro: flag(metro), period }),
+    restore: (inputs) => {
+      const m = readFlag(inputs.metro);
+      const p = oneOf(inputs.period, ["month", "year"] as const);
+      if (m !== undefined) setMetro(m);
+      if (p) setPeriod(p);
+      return m !== undefined || Boolean(p);
+    },
+  });
+
   return (
     <div className="flex flex-col gap-6">
       <TaxYearNotice />
       <div className="grid gap-6 lg:grid-cols-2">
         <CalculatorForm
-          onCalculate={calculate}
+          onCalculate={share.submit}
           onReset={() => {
             form.reset();
             setMetro(true);
@@ -128,6 +145,7 @@ export default function HraForm() {
           title="HRA Exemption"
           result={form.result}
           error={form.error}
+          inputs={share.inputs}
         />
       </div>
     </div>

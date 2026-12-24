@@ -40,6 +40,7 @@ export const categories: Category[] = [
     description:
       "EMI, SIP, FD, GST, income tax, salary and investment calculators.",
     icon: "IndianRupee",
+    sensitive: true,
     disclaimer:
       "Results are estimates for planning purposes only and are not financial, tax or legal advice. Check rates and rules with your bank or a qualified professional.",
   },
@@ -66,6 +67,7 @@ export const categories: Category[] = [
     description:
       "BMI, BMR, calories, macros, body fat, hydration and heart rate.",
     icon: "HeartPulse",
+    sensitive: true,
     disclaimer:
       "These results are informational estimates only. They are not a medical diagnosis or treatment recommendation. Consult a qualified healthcare professional for medical advice.",
   },

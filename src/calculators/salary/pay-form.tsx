@@ -5,6 +5,7 @@ import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import { useShareableForm } from "@/components/calculator/use-shareable";
 import { Field, Select } from "@/components/ui/field";
 import { formatINR } from "@/lib/money";
 import { numberField } from "@/lib/validation";
@@ -48,9 +49,11 @@ export default function PayForm() {
     });
   }
 
+  const share = useShareableForm(form, empty, calculate);
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <CalculatorForm onCalculate={calculate} onReset={() => form.reset()}>
+      <CalculatorForm onCalculate={share.submit} onReset={() => form.reset()}>
         <div className="grid grid-cols-[1fr_auto] gap-3">
           <NumberField
             id="amount"
@@ -86,6 +89,7 @@ export default function PayForm() {
         title="Salary Calculator"
         result={form.result}
         error={form.error}
+        inputs={share.inputs}
       />
     </div>
   );

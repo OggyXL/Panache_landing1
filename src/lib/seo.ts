@@ -15,6 +15,8 @@ interface PageSeo {
   /** Path of the page, used for the canonical and og:url. */
   path: string;
   keywords?: string[];
+  /** Personal or result pages that should not appear in search engines. */
+  noindex?: boolean;
 }
 
 /**
@@ -26,9 +28,11 @@ export function pageMetadata({
   description,
   path,
   keywords,
+  noindex,
 }: PageSeo): Metadata {
   return {
     title,
+    ...(noindex && { robots: { index: false, follow: true } }),
     description,
     keywords,
     alternates: { canonical: path },

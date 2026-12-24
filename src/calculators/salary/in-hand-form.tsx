@@ -8,6 +8,12 @@ import { DataTable } from "@/components/calculator/data-table";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useCalculatorForm } from "@/components/calculator/use-calculator-form";
+import {
+  flag,
+  oneOf,
+  readFlag,
+  useShareableForm,
+} from "@/components/calculator/use-shareable";
 import { Field, Select } from "@/components/ui/field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { formatINR } from "@/lib/money";
@@ -97,12 +103,29 @@ export default function InHandSalaryForm() {
 
   const r = form.result?.data;
   const month = (n: number) => formatINR(n / 12);
+  const share = useShareableForm(form, empty, calculate, {
+    capture: () => ({
+      regime,
+      metro: flag(metro),
+      gratuity: flag(gratuity),
+    }),
+    restore: (inputs) => {
+      const r = oneOf(inputs.regime, ["new", "old"] as const);
+      const m = readFlag(inputs.metro);
+      const g = readFlag(inputs.gratuity);
+      if (r) setRegime(r);
+      if (m !== undefined) setMetro(m);
+      if (g !== undefined) setGratuity(g);
+      return Boolean(r) || m !== undefined || g !== undefined;
+    },
+  });
+
   return (
     <div className="flex flex-col gap-6">
       <TaxYearNotice />
       <div className="grid gap-6 lg:grid-cols-2">
         <CalculatorForm
-          onCalculate={calculate}
+          onCalculate={share.submit}
           onReset={() => {
             form.reset();
             setRegime("new");
@@ -200,6 +223,7 @@ export default function InHandSalaryForm() {
           title="In-hand Salary"
           result={form.result?.view ?? null}
           error={form.error}
+          inputs={share.inputs}
         />
       </div>
       {r && (

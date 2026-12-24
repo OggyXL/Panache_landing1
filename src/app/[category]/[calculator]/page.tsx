@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { categoryHref, getCategory } from "@/calculators/categories";
+import { CalculatorFormLoader } from "@/calculators/form-loader";
 import { calculatorForms } from "@/calculators/forms";
 import {
   calculatorHref,
@@ -9,6 +10,8 @@ import {
   implementedCalculators,
 } from "@/calculators/registry";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CalculatorProvider } from "@/components/calculator/calculator-context";
+import { FavoriteButton } from "@/components/calculator/favorite-button";
 import { CalculatorCard } from "@/components/calculator-card";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
@@ -44,8 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CalculatorPage({ params }: Props) {
   const calc = await load(params);
   const category = calc && getCategory(calc.category);
-  const Form = calc && calculatorForms[calc.slug];
-  if (!calc || !category || !Form) notFound();
+  const formRef = calc && calculatorForms[calc.slug];
+  if (!calc || !category || !formRef) notFound();
 
   const { content } = calc;
   const related = getRelated(calc);
@@ -60,24 +63,38 @@ export default async function CalculatorPage({ params }: Props) {
         ]}
       />
 
-      <header className="mt-6 max-w-3xl">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
-          {calc.title}
-        </h1>
-        <p className="mt-3 text-lg text-fg-muted">{calc.description}</p>
+      <header className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="max-w-3xl">
+          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
+            {calc.title}
+          </h1>
+          <p className="mt-3 text-lg text-fg-muted print:hidden">
+            {calc.description}
+          </p>
+        </div>
+        <FavoriteButton slug={calc.slug} title={calc.title} />
       </header>
 
       {category.disclaimer && (
-        <Notice tone="warning" className="mt-6">
+        <Notice tone="warning" className="mt-6 print:text-xs">
           {category.disclaimer}
         </Notice>
       )}
 
-      <Card className="mt-6">
-        <Form />
+      <Card className="mt-6 print:border-0 print:p-0 print:shadow-none">
+        <CalculatorProvider
+          info={{
+            slug: calc.slug,
+            title: calc.title,
+            href: calculatorHref(calc),
+            sensitive: category.sensitive === true,
+          }}
+        >
+          <CalculatorFormLoader formRef={formRef} />
+        </CalculatorProvider>
       </Card>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-3">
+      <div className="mt-12 grid gap-10 lg:grid-cols-3 print:hidden">
         <article className="flex flex-col gap-10 lg:col-span-2">
           <section aria-labelledby="about-heading">
             <h2 id="about-heading" className="text-xl font-semibold">

@@ -26,6 +26,8 @@ export interface Category {
   icon: string;
   /** Extra notice shown on every calculator page in this category. */
   disclaimer?: string;
+  /** Personal inputs (money, health): never saved to history automatically. */
+  sensitive?: boolean;
 }
 
 /** A calculator that is listed in the catalogue but not implemented yet. */

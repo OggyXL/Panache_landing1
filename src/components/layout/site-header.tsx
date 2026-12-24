@@ -1,4 +1,4 @@
-import { Calculator } from "lucide-react";
+import { Bookmark, Calculator } from "lucide-react";
 import Link from "next/link";
 import { SearchBox } from "@/components/search-box";
 import { Container } from "@/components/ui/container";
@@ -23,6 +23,14 @@ export function SiteHeader() {
         <CategoryMenu />
         <div className="ml-auto flex flex-1 items-center justify-end gap-1 sm:gap-2">
           <SearchBox className="max-w-xs" autoFocusShortcut />
+          <Link
+            href="/saved"
+            aria-label="Your calculators and history"
+            title="Your calculators and history (H)"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+          >
+            <Bookmark className="size-5" aria-hidden="true" />
+          </Link>
           <ThemeToggle />
         </div>
       </Container>

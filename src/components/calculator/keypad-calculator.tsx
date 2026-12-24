@@ -35,13 +35,19 @@ interface Key {
   /** Text inserted into the expression. */
   insert?: string;
   action?: "clear" | "backspace" | "equals";
+  /** Spoken name. Must start with any visible text (voice control users say what they see). */
   ariaLabel?: string;
   variant?: "digit" | "op" | "fn" | "accent" | "danger";
   wide?: boolean;
 }
 
 const STANDARD_KEYS: Key[] = [
-  { label: "AC", action: "clear", ariaLabel: "All clear", variant: "danger" },
+  {
+    label: "AC",
+    action: "clear",
+    ariaLabel: "AC, all clear",
+    variant: "danger",
+  },
   {
     label: <Delete className="mx-auto size-5" aria-hidden="true" />,
     action: "backspace",
@@ -66,7 +72,12 @@ const STANDARD_KEYS: Key[] = [
   { label: ")", insert: ")", ariaLabel: "Close bracket", variant: "op" },
   { label: "0", insert: "0" },
   { label: ".", insert: ".", ariaLabel: "Decimal point" },
-  { label: "Ans", insert: "Ans", ariaLabel: "Previous answer", variant: "op" },
+  {
+    label: "Ans",
+    insert: "Ans",
+    ariaLabel: "Ans, previous answer",
+    variant: "op",
+  },
   {
     label: "=",
     action: "equals",
@@ -81,7 +92,7 @@ const SCIENTIFIC_KEYS: Key[] = [
   { label: "cos", insert: "cos(", variant: "fn" },
   { label: "tan", insert: "tan(", variant: "fn" },
   { label: "π", insert: "π", ariaLabel: "Pi", variant: "fn" },
-  { label: "e", insert: "e", ariaLabel: "Euler's number", variant: "fn" },
+  { label: "e", insert: "e", ariaLabel: "e, Euler's number", variant: "fn" },
   {
     label: (
       <>
@@ -89,7 +100,7 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "asin(",
-    ariaLabel: "Inverse sine",
+    ariaLabel: "sin−1, inverse sine",
     variant: "fn",
   },
   {
@@ -99,7 +110,7 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "acos(",
-    ariaLabel: "Inverse cosine",
+    ariaLabel: "cos−1, inverse cosine",
     variant: "fn",
   },
   {
@@ -109,7 +120,7 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "atan(",
-    ariaLabel: "Inverse tangent",
+    ariaLabel: "tan−1, inverse tangent",
     variant: "fn",
   },
   {
@@ -119,7 +130,7 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "^2",
-    ariaLabel: "Square",
+    ariaLabel: "x2, square",
     variant: "fn",
   },
   {
@@ -129,19 +140,24 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "^",
-    ariaLabel: "Power",
+    ariaLabel: "xy, power",
     variant: "fn",
   },
-  { label: "ln", insert: "ln(", ariaLabel: "Natural logarithm", variant: "fn" },
+  {
+    label: "ln",
+    insert: "ln(",
+    ariaLabel: "ln, natural logarithm",
+    variant: "fn",
+  },
   {
     label: "log",
     insert: "log(",
-    ariaLabel: "Logarithm base 10",
+    ariaLabel: "log, base 10 logarithm",
     variant: "fn",
   },
   { label: "√", insert: "√(", ariaLabel: "Square root", variant: "fn" },
   { label: "∛", insert: "∛(", ariaLabel: "Cube root", variant: "fn" },
-  { label: "x!", insert: "!", ariaLabel: "Factorial", variant: "fn" },
+  { label: "x!", insert: "!", ariaLabel: "x!, factorial", variant: "fn" },
   {
     label: (
       <>
@@ -149,7 +165,7 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "10^(",
-    ariaLabel: "Ten to the power",
+    ariaLabel: "10x, ten to the power",
     variant: "fn",
   },
   {
@@ -159,15 +175,20 @@ const SCIENTIFIC_KEYS: Key[] = [
       </>
     ),
     insert: "exp(",
-    ariaLabel: "e to the power",
+    ariaLabel: "ex, e to the power",
     variant: "fn",
   },
-  { label: "1/x", insert: "1/(", ariaLabel: "Reciprocal", variant: "fn" },
-  { label: "|x|", insert: "abs(", ariaLabel: "Absolute value", variant: "fn" },
+  { label: "1/x", insert: "1/(", ariaLabel: "1/x, reciprocal", variant: "fn" },
+  {
+    label: "|x|",
+    insert: "abs(",
+    ariaLabel: "|x|, absolute value",
+    variant: "fn",
+  },
   {
     label: "×10ˣ",
     insert: "×10^(",
-    ariaLabel: "Times ten to the power",
+    ariaLabel: "×10ˣ, times ten to the power",
     variant: "fn",
   },
 ];

@@ -7,6 +7,7 @@
 export interface SearchDocument {
   slug: string;
   title: string;
+  description: string;
   href: string;
   category: string;
   categoryTitle: string;
@@ -104,4 +105,35 @@ export function searchCalculators(
     )
     .slice(0, limit)
     .map((r) => r.doc);
+}
+
+/**
+ * The full results list for the search page: matches for `query` (or every
+ * calculator when it is empty), optionally limited to one category.
+ */
+export function browseCalculators(
+  docs: SearchDocument[],
+  query: string,
+  category?: string | null,
+): SearchDocument[] {
+  const inCategory = category
+    ? docs.filter((d) => d.category === category)
+    : docs;
+  if (normalise(query)) return searchCalculators(inCategory, query, Infinity);
+  return [...inCategory].sort(
+    (a, b) =>
+      Number(b.available) - Number(a.available) ||
+      a.title.localeCompare(b.title),
+  );
+}
+
+/** How many results each category would have for `query`. */
+export function countByCategory(
+  docs: SearchDocument[],
+  query: string,
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const doc of browseCalculators(docs, query))
+    counts.set(doc.category, (counts.get(doc.category) ?? 0) + 1);
+  return counts;
 }

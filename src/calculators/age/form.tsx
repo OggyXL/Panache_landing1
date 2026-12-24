@@ -4,6 +4,10 @@ import { useState } from "react";
 import { z } from "zod";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { ResultPanel } from "@/components/calculator/result-panel";
+import {
+  pickInputs,
+  useShareable,
+} from "@/components/calculator/use-shareable";
 import { Field, Input } from "@/components/ui/field";
 import { formatLongDate } from "@/lib/calendar";
 import { formatNumber } from "@/lib/format";
@@ -96,10 +100,20 @@ export default function AgeForm() {
     });
   }
 
+  const share = useShareable({
+    capture: () => values,
+    restore: (inputs) => {
+      const next = pickInputs({ birth: "", asOf: "" }, inputs);
+      if (next) setValues(next);
+      return next !== null;
+    },
+    calculate,
+  });
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <CalculatorForm
-        onCalculate={calculate}
+        onCalculate={share.submit}
         onReset={reset}
         submitLabel="Calculate age"
       >
@@ -134,7 +148,11 @@ export default function AgeForm() {
           />
         </Field>
       </CalculatorForm>
-      <ResultPanel title="Age Calculator" result={result} />
+      <ResultPanel
+        title="Age Calculator"
+        result={result}
+        inputs={share.inputs}
+      />
     </div>
   );
 }

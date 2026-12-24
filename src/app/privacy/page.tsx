@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -26,11 +27,30 @@ export default function PrivacyPage() {
 
       <h2>Information stored in your browser</h2>
       <p>
-        We use your browser&apos;s local storage to remember your light or dark
-        theme preference. Future features such as calculation history,
-        favourites and recently used calculators will also be stored only in
-        your browser. You can remove this data at any time by clearing your
-        browser&apos;s site data.
+        Some features keep information in your browser&apos;s local storage, on
+        your device only:
+      </p>
+      <ul>
+        <li>your light or dark theme preference;</li>
+        <li>your favorite and recently used calculators (their names only);</li>
+        <li>
+          your calculation history, so you can search and reopen earlier
+          results. Financial and health calculations are not added to history
+          automatically; they are kept only when you press Save;
+        </li>
+        <li>recent conversions and keypad calculations.</li>
+      </ul>
+      <p>
+        You can delete history entries one by one or all at once on the{" "}
+        <Link href="/saved">Your calculators</Link> page, or remove everything
+        by clearing your browser&apos;s site data.
+      </p>
+
+      <h2>Share links</h2>
+      <p>
+        When you press Share or Copy link, the values you entered are placed in
+        the link so that whoever opens it sees the same calculation. Only share
+        links containing personal figures with people you trust.
       </p>
 
       <h2>Hosting</h2>

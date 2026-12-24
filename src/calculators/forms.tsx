@@ -1,91 +1,93 @@
-import dynamic from "next/dynamic";
-import type { ComponentType } from "react";
+import { constructionSpecs } from "./construction/specs";
+import { educationSpecs } from "./education/specs";
+import type { FormKey, FormRef } from "./form-loader";
+import { geometrySpecs } from "./geometry/specs";
+import { healthSpecs } from "./health/specs";
 import { loanPresets } from "./loan/definition";
+import type { StatsView } from "./statistics/form";
+import { travelSpecs } from "./travel/specs";
 import { converterQuantities } from "./unit-converters/definitions";
-import type { QuantityId } from "./unit-converters/units";
 
 /**
- * Interactive form for each implemented calculator, keyed by slug.
- * Each form is code-split so a page only loads its own calculator.
+ * The form for each implemented calculator, keyed by slug: which form to
+ * load and its props. Rendered by CalculatorFormLoader, which code-splits
+ * each form so a page only downloads its own calculator.
  */
-const UnitConverter = dynamic(() => import("./unit-converters/form"));
+const formulaDomains: [Record<string, unknown>, FormKey][] = [
+  [geometrySpecs, "geometry"],
+  [healthSpecs, "health"],
+  [travelSpecs, "travel"],
+  [educationSpecs, "education"],
+  [constructionSpecs, "construction"],
+];
 
-function converterForm(quantityId: QuantityId): ComponentType {
-  function Converter() {
-    return <UnitConverter quantityId={quantityId} />;
-  }
-  Converter.displayName = `UnitConverter(${quantityId})`;
-  return Converter;
-}
+const statsViews: Record<string, StatsView> = {
+  "statistics-calculator": "summary",
+  "mean-calculator": "mean",
+  "median-calculator": "median",
+  "mode-calculator": "mode",
+  "standard-deviation-calculator": "standard-deviation",
+  "variance-calculator": "variance",
+  "range-calculator": "range",
+  "quartile-calculator": "quartile",
+  "percentile-calculator": "percentile",
+  "correlation-calculator": "correlation",
+  "regression-calculator": "regression",
+};
 
-/** A form component with fixed props, for calculators sharing one form. */
-function withProps<P extends object>(
-  Component: ComponentType<P>,
-  props: NoInfer<P>,
-  name: string,
-): ComponentType {
-  function Preset() {
-    return <Component {...props} />;
-  }
-  Preset.displayName = name;
-  return Preset;
-}
-
-const LoanForm = dynamic(() => import("./loan/form"));
-const InterestForm = dynamic(() => import("./interest/form"));
-const InvestmentForm = dynamic(() => import("./investment/form"));
-const DepositForm = dynamic(() => import("./deposits/form"));
-const IncomeTaxForm = dynamic(() => import("./income-tax/form"));
-
-export const calculatorForms: Record<string, ComponentType> = {
-  "standard-calculator": dynamic(() => import("./standard/form")),
-  "scientific-calculator": dynamic(() => import("./scientific/form")),
-  "percentage-calculator": dynamic(() => import("./percentage/form")),
-  "age-calculator": dynamic(() => import("./age/form")),
-  "date-difference-calculator": dynamic(() => import("./date-difference/form")),
+export const calculatorForms: Record<string, FormRef> = {
+  "standard-calculator": { form: "standard", props: {} },
+  "scientific-calculator": { form: "scientific", props: {} },
+  "percentage-calculator": { form: "percentage", props: {} },
+  "age-calculator": { form: "age", props: {} },
+  "date-difference-calculator": { form: "dateDifference", props: {} },
   ...Object.fromEntries(
-    Object.entries(loanPresets).map(([slug, preset]) => [
+    Object.entries(loanPresets).map(([slug, preset]): [string, FormRef] => [
       slug,
-      withProps(LoanForm, { preset }, `LoanForm(${slug})`),
+      { form: "loan", props: { preset } },
     ]),
   ),
-  "interest-calculator": withProps(InterestForm, {}, "InterestForm"),
-  "compound-interest-calculator": withProps(
-    InterestForm,
-    { mode: "compound" },
-    "InterestForm(compound)",
-  ),
-  "simple-interest-calculator": withProps(
-    InterestForm,
-    { mode: "simple" },
-    "InterestForm(simple)",
-  ),
-  "sip-calculator": withProps(InvestmentForm, { kind: "sip" }, "SipForm"),
-  "lumpsum-calculator": withProps(
-    InvestmentForm,
-    { kind: "lumpsum" },
-    "LumpsumForm",
-  ),
-  "fd-calculator": withProps(DepositForm, { kind: "fd" }, "FdForm"),
-  "rd-calculator": withProps(DepositForm, { kind: "rd" }, "RdForm"),
-  "gst-calculator": dynamic(() => import("./gst/form")),
-  "income-tax-calculator": withProps(
-    IncomeTaxForm,
-    { view: "tax" },
-    "IncomeTaxForm",
-  ),
-  "old-vs-new-tax-regime-calculator": withProps(
-    IncomeTaxForm,
-    { view: "compare" },
-    "RegimeComparisonForm",
-  ),
-  "hra-calculator": dynamic(() => import("./income-tax/hra-form")),
-  "in-hand-salary-calculator": dynamic(() => import("./salary/in-hand-form")),
-  "salary-calculator": dynamic(() => import("./salary/pay-form")),
+  "interest-calculator": { form: "interest", props: {} },
+  "compound-interest-calculator": {
+    form: "interest",
+    props: { mode: "compound" },
+  },
+  "simple-interest-calculator": { form: "interest", props: { mode: "simple" } },
+  "sip-calculator": { form: "investment", props: { kind: "sip" } },
+  "lumpsum-calculator": { form: "investment", props: { kind: "lumpsum" } },
+  "fd-calculator": { form: "deposit", props: { kind: "fd" } },
+  "rd-calculator": { form: "deposit", props: { kind: "rd" } },
+  "gst-calculator": { form: "gst", props: {} },
+  "income-tax-calculator": { form: "incomeTax", props: { view: "tax" } },
+  "old-vs-new-tax-regime-calculator": {
+    form: "incomeTax",
+    props: { view: "compare" },
+  },
+  "hra-calculator": { form: "hra", props: {} },
+  "in-hand-salary-calculator": { form: "inHandSalary", props: {} },
+  "salary-calculator": { form: "pay", props: {} },
   ...Object.fromEntries(
-    Object.entries(converterQuantities).map(([slug, quantity]) => [
+    formulaDomains.flatMap(([specs, form]) =>
+      Object.keys(specs).map((slug) => [slug, { form, props: { slug } }]),
+    ),
+  ),
+  ...Object.fromEntries(
+    Object.entries(statsViews).map(([slug, view]): [string, FormRef] => [
       slug,
-      converterForm(quantity),
+      { form: "statistics", props: { view } },
     ]),
+  ),
+  "z-score-calculator": { form: "zScore", props: {} },
+  "gpa-calculator": { form: "rows", props: { kind: "gpa" } },
+  "cgpa-calculator": { form: "rows", props: { kind: "cgpa" } },
+  "weighted-average-calculator": { form: "rows", props: { kind: "weighted" } },
+  "marks-percentage-calculator": { form: "rows", props: { kind: "marks" } },
+  ...Object.fromEntries(
+    Object.entries(converterQuantities).map(
+      ([slug, quantityId]): [string, FormRef] => [
+        slug,
+        { form: "converter", props: { quantityId } },
+      ],
+    ),
   ),
 };

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { KeyboardShortcuts } from "@/components/layout/keyboard-shortcuts";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { siteConfig } from "@/lib/site";
@@ -84,10 +85,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
+        <p className="mb-4 hidden border-b border-border pb-2 text-xs text-fg-muted print:block">
+          {siteConfig.name} · {siteConfig.url.replace(/^https?:\/\//, "")}
+        </p>
         <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />
+        <KeyboardShortcuts />
       </body>
     </html>
   );

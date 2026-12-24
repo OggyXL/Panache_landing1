@@ -18,7 +18,7 @@ export const depositCalculators: CalculatorDefinition[] = [
     seo: {
       title: "FD Calculator - Fixed Deposit Maturity and Interest",
       metaDescription:
-        "Calculate your fixed deposit maturity amount and interest. Choose quarterly, monthly, half-yearly, yearly or simple interest and set the tenure in years, months and days.",
+        "Calculate FD maturity and interest with quarterly, monthly, half-yearly, yearly or simple interest, for any tenure in years, months and days.",
     },
     content: {
       intro:
