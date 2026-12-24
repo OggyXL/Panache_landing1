@@ -21,6 +21,8 @@ export interface EvalOptions {
   angle?: AngleMode;
   /** Value of the previous answer, used by "Ans". */
   ans?: number;
+  /** Values of variables allowed when parsing, e.g. { x: 2 }. */
+  variables?: Record<string, number>;
 }
 
 export class ExpressionError extends Error {
@@ -91,8 +93,11 @@ export function tokenize(input: string): Token[] {
 
 // ---- AST ---------------------------------------------------------------
 
+export type ExprNode = Node;
+
 type Node =
   | { type: "num"; value: number }
+  | { type: "var"; name: string }
   | { type: "const"; name: string }
   | { type: "ans" }
   | { type: "neg"; arg: Node }
@@ -127,7 +132,10 @@ const FUNCTIONS = new Set([
 
 class Parser {
   private pos = 0;
-  constructor(private readonly tokens: Token[]) {}
+  constructor(
+    private readonly tokens: Token[],
+    private readonly variables: ReadonlySet<string> = new Set(),
+  ) {}
 
   parse(): Node {
     if (this.tokens.length === 0)
@@ -250,6 +258,7 @@ class Parser {
       this.pos++;
       const name = t.value.toLowerCase();
       if (name === "ans") return { type: "ans" };
+      if (this.variables.has(name)) return { type: "var", name };
       if (name in CONSTANTS) return { type: "const", name };
       if (FUNCTIONS.has(name)) {
         if (!this.isOp("("))
@@ -277,8 +286,12 @@ class Parser {
   }
 }
 
-export function parse(input: string): Node {
-  return new Parser(tokenize(input)).parse();
+/**
+ * Parse an expression. Names in `variables` (lower case, e.g. ["x"]) are
+ * allowed as variables, for function calculators such as derivatives.
+ */
+export function parse(input: string, variables: string[] = []): Node {
+  return new Parser(tokenize(input), new Set(variables)).parse();
 }
 
 // ---- Evaluation --------------------------------------------------------
@@ -382,6 +395,12 @@ function evaluateNode(node: Node, opts: Required<EvalOptions>): number {
       return CONSTANTS[node.name];
     case "ans":
       return opts.ans;
+    case "var": {
+      const value = opts.variables[node.name];
+      if (value === undefined)
+        throw new ExpressionError(`No value for ${node.name}`);
+      return value;
+    }
     case "neg":
       return -ev(node.arg);
     case "percent":
@@ -428,12 +447,38 @@ export function evaluate(input: string, options: EvalOptions = {}): number {
   const opts: Required<EvalOptions> = {
     angle: options.angle ?? "deg",
     ans: options.ans ?? 0,
+    variables: options.variables ?? {},
   };
-  const result = evaluateNode(parse(input), opts);
+  const result = evaluateNode(parse(input, Object.keys(opts.variables)), opts);
   if (Number.isNaN(result)) throw new ExpressionError("Result is undefined");
   if (!Number.isFinite(result))
     throw new ExpressionError("Result is too large");
   return cleanFloat(result);
+}
+
+/**
+ * Compile a function of one variable, e.g. compileFunction("x^2 + sin(x)").
+ * Parsing errors throw immediately; the returned function returns NaN where
+ * the expression is undefined (e.g. log(x) at x = -1), so callers can skip
+ * such points. Angles are in radians, as in calculus.
+ */
+export function compileFunction(
+  input: string,
+  variable = "x",
+): { node: Node; f: (x: number) => number } {
+  const node = parse(input, [variable]);
+  const f = (x: number) => {
+    try {
+      return evaluateNode(node, {
+        angle: "rad",
+        ans: 0,
+        variables: { [variable]: x },
+      });
+    } catch {
+      return NaN;
+    }
+  };
+  return { node, f };
 }
 
 /** Like evaluate(), but returns null instead of throwing (for live previews). */

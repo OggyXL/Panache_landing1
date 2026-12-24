@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   cleanFloat,
+  compileFunction,
   evaluate,
   ExpressionError,
   formatResult,
@@ -163,5 +164,23 @@ describe("cleanFloat and formatResult", () => {
     expect(formatResult(2 / 3, 4)).toBe("0.6667");
     expect(formatResult(12345.678, "sci")).toBe("1.2345678e+4");
     expect(formatResult(-42)).toBe("-42");
+  });
+});
+
+describe("variables", () => {
+  it("evaluates expressions in x", () => {
+    expect(evaluate("2x^2 + 3x - 1", { variables: { x: 2 } })).toBe(13);
+    expect(evaluate("x(x+1)", { variables: { x: 3 } })).toBe(12);
+  });
+
+  it("rejects x when it is not a declared variable", () => {
+    expect(() => evaluate("2x")).toThrow('Unknown name "x"');
+  });
+
+  it("compiles functions in radians and returns NaN outside the domain", () => {
+    const { f } = compileFunction("sin(x) + ln(x)");
+    expect(f(Math.PI / 2)).toBeCloseTo(1 + Math.log(Math.PI / 2), 12);
+    expect(f(-1)).toBeNaN();
+    expect(() => compileFunction("x +* 2")).toThrow();
   });
 });

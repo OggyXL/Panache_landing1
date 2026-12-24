@@ -1,22 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { BreakdownBar } from "@/components/calculator/breakdown-bar";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { DataTable } from "@/components/calculator/data-table";
 import { NumberField } from "@/components/calculator/number-field";
 import { ResultPanel } from "@/components/calculator/result-panel";
 import { useShareable } from "@/components/calculator/use-shareable";
-import { Field, Select } from "@/components/ui/field";
+import { Field, Input, Select } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { parseInputs } from "./schema";
+import { Textarea } from "@/components/ui/textarea";
+import { todayCalendarDate } from "@/lib/calendar";
+import { isDateTime, parseInputs } from "./schema";
 import {
   FieldError,
+  type ComputeContext,
   type FormulaMode,
   type FormulaResult,
   type FormulaSpec,
+  type InputSpec,
 } from "./types";
+
+/** Uniform [0, 1) from the browser's cryptographic random source. */
+function cryptoRandom() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}
+
+function browserContext(): ComputeContext {
+  const now = new Date();
+  return { now, today: todayCalendarDate(now), random: cryptoRandom };
+}
 
 function initialValues(spec: FormulaSpec) {
   const values: Record<string, string> = {};
@@ -67,7 +81,7 @@ export function FormulaForm({ spec }: { spec: FormulaSpec }) {
       return;
     }
     try {
-      setResult(mode.compute(parsed.numbers, parsed.choices));
+      setResult(mode.compute(parsed.numbers, parsed.choices, browserContext()));
       setErrors({});
       setError(null);
     } catch (e) {
@@ -98,6 +112,23 @@ export function FormulaForm({ spec }: { spec: FormulaSpec }) {
     },
     calculate,
   });
+
+  // Live specs (countdowns) recompute the submitted inputs every second.
+  const tick = useEffectEvent(() => {
+    const parsed = parseInputs(mode.inputs, share.inputs ?? {});
+    if (!parsed.ok) return;
+    try {
+      setResult(mode.compute(parsed.numbers, parsed.choices, browserContext()));
+    } catch {
+      // Keep the last good result; the next submit reports errors.
+    }
+  });
+  const ticking = Boolean(spec.live && result);
+  useEffect(() => {
+    if (!ticking) return;
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [ticking]);
 
   const modeOptions = spec.modes.map((m) => ({ value: m.id, label: m.label }));
   const useSegments =
@@ -144,48 +175,17 @@ export function FormulaForm({ spec }: { spec: FormulaSpec }) {
               </Field>
             ))}
           <div className="grid gap-4 sm:grid-cols-2">
-            {mode.inputs.map((input) =>
-              input.kind === "select" ? (
-                <Field
-                  key={input.id}
-                  id={input.id}
-                  label={input.label}
-                  hint={input.hint}
-                >
-                  <Select
-                    id={input.id}
-                    hint={input.hint}
-                    value={values[input.id]}
-                    onChange={(e) =>
-                      setValues((v) => ({ ...v, [input.id]: e.target.value }))
-                    }
-                  >
-                    {input.options.map((o) => (
-                      <option key={o.value} value={o.value}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </Select>
-                </Field>
-              ) : (
-                <NumberField
-                  key={input.id}
-                  id={input.id}
-                  label={
-                    input.optional ? `${input.label} (optional)` : input.label
-                  }
-                  prefix={input.prefix}
-                  suffix={input.suffix}
-                  hint={input.hint}
-                  placeholder={input.placeholder}
-                  value={values[input.id]}
-                  error={errors[input.id]}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, [input.id]: e.target.value }))
-                  }
-                />
-              ),
-            )}
+            {mode.inputs.map((input) => (
+              <FormulaField
+                key={input.id}
+                input={input}
+                value={values[input.id] ?? ""}
+                error={errors[input.id]}
+                onChange={(value) =>
+                  setValues((v) => ({ ...v, [input.id]: value }))
+                }
+              />
+            ))}
           </div>
         </CalculatorForm>
         <ResultPanel
@@ -210,5 +210,103 @@ export function FormulaForm({ spec }: { spec: FormulaSpec }) {
         />
       )}
     </div>
+  );
+}
+
+/** One input of a formula calculator, by kind. */
+function FormulaField({
+  input,
+  value,
+  error,
+  onChange,
+}: {
+  input: InputSpec;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+}) {
+  if (input.kind === "select")
+    return (
+      <Field id={input.id} label={input.label} hint={input.hint}>
+        <Select
+          id={input.id}
+          hint={input.hint}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        >
+          {input.options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </Select>
+      </Field>
+    );
+
+  const label = input.optional ? `${input.label} (optional)` : input.label;
+
+  if (input.kind === "text") {
+    const common = {
+      id: input.id,
+      hint: input.hint,
+      error,
+      value,
+      placeholder: input.placeholder,
+      maxLength: input.maxLength,
+      spellCheck: input.code ? false : undefined,
+      autoCapitalize: input.code ? "off" : undefined,
+      autoComplete: "off",
+    };
+    return (
+      <Field
+        id={input.id}
+        label={label}
+        hint={input.hint}
+        error={error}
+        className={input.multiline ? "sm:col-span-2" : undefined}
+      >
+        {input.multiline ? (
+          <Textarea
+            {...common}
+            className={input.code ? undefined : "font-sans"}
+            onChange={(e) => onChange(e.target.value)}
+          />
+        ) : (
+          <Input
+            {...common}
+            className={input.code ? "font-mono" : undefined}
+            onChange={(e) => onChange(e.target.value)}
+          />
+        )}
+      </Field>
+    );
+  }
+
+  if (isDateTime(input))
+    return (
+      <Field id={input.id} label={label} hint={input.hint} error={error}>
+        <Input
+          id={input.id}
+          type={input.kind === "datetime" ? "datetime-local" : input.kind}
+          hint={input.hint}
+          error={error}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </Field>
+    );
+
+  return (
+    <NumberField
+      id={input.id}
+      label={label}
+      prefix={input.prefix}
+      suffix={input.suffix}
+      hint={input.hint}
+      placeholder={input.placeholder}
+      value={value}
+      error={error}
+      onChange={(e) => onChange(e.target.value)}
+    />
   );
 }

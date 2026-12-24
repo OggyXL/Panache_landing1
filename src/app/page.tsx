@@ -2,7 +2,9 @@ import { Keyboard, ListChecks, ShieldCheck, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { categoryHref } from "@/calculators/categories";
 import { calculatorLookup } from "@/calculators/lookup";
-import { categoryStats, implementedCalculators } from "@/calculators/registry";
+import { popularCalculators } from "@/calculators/popular";
+import { categoryStats } from "@/calculators/registry";
+
 import { CalculatorCard } from "@/components/calculator-card";
 import { CategoryIcon } from "@/components/category-icon";
 import { JsonLd } from "@/components/json-ld";
@@ -80,10 +82,10 @@ export default function HomePage() {
         <YourCalculators lookup={calculatorLookup()} />
         <section aria-labelledby="popular-heading">
           <h2 id="popular-heading" className="text-xl font-semibold">
-            Available now
+            Popular calculators
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {implementedCalculators.map((c) => (
+            {popularCalculators().map((c) => (
               <li key={c.slug}>
                 <CalculatorCard entry={c} />
               </li>

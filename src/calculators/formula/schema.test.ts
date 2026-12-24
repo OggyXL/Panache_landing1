@@ -61,3 +61,41 @@ describe("parseInputs", () => {
     expect(r).toEqual({ ok: true, numbers: {}, choices: { u: "m" } });
   });
 });
+
+describe("text, date and time inputs", () => {
+  const inputs = [
+    { id: "t", label: "Text", kind: "text" as const, maxLength: 5 },
+    { id: "d", label: "Date", kind: "date" as const },
+    { id: "h", label: "Time", kind: "time" as const, optional: true },
+    { id: "w", label: "When", kind: "datetime" as const, optional: true },
+  ];
+
+  it("accepts valid values into choices", () => {
+    const r = parseInputs(inputs, {
+      t: " a b ",
+      d: "2024-02-29",
+      h: "23:59",
+      w: "2026-12-31T18:00",
+    });
+    expect(r).toEqual({
+      ok: true,
+      numbers: {},
+      choices: { t: "a b", d: "2024-02-29", h: "23:59", w: "2026-12-31T18:00" },
+    });
+  });
+
+  it("rejects impossible dates and times and long text", () => {
+    const r = parseInputs(inputs, {
+      t: "toolong",
+      d: "2023-02-29",
+      h: "24:00",
+      w: "2026-13-01T10:00",
+    });
+    expect(r.ok ? null : r.errors).toEqual({
+      t: "Text must be at most 5 characters",
+      d: "Date must be a valid date",
+      h: "Time must be a valid time",
+      w: "When must be a valid date and time",
+    });
+  });
+});

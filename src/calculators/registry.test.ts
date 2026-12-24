@@ -149,3 +149,23 @@ describe("search page browsing", () => {
     expect([...counts.values()].reduce((a, b) => a + b, 0)).toBe(all.length);
   });
 });
+
+describe("homepage", () => {
+  it("only features calculators that exist", async () => {
+    const { POPULAR_SLUGS, popularCalculators } = await import("./popular");
+    expect(popularCalculators().every(Boolean)).toBe(true);
+    expect(new Set(POPULAR_SLUGS).size).toBe(POPULAR_SLUGS.length);
+  });
+});
+
+describe("catalogue", () => {
+  it("matches every implemented calculator to its catalogue entry", async () => {
+    // A slug typo would leave a duplicate "Coming soon" card behind.
+    const { plannedCalculators } = await import("./catalogue");
+    const planned = new Map(plannedCalculators.map((p) => [p.slug, p]));
+    for (const c of implementedCalculators) {
+      expect(planned.has(c.slug), c.slug).toBe(true);
+      expect(planned.get(c.slug)?.category, c.slug).toBe(c.category);
+    }
+  });
+});

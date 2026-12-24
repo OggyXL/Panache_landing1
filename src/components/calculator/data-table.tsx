@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { CsvButton } from "./csv-button";
 
-/** Simple accessible table for schedules and slab breakdowns. */
+type Cell = string | number;
+const isPlain = (cell: ReactNode): cell is Cell =>
+  typeof cell === "string" || typeof cell === "number";
+
+/**
+ * Simple accessible table for schedules and slab breakdowns. Tables of plain
+ * text get a CSV download button.
+ */
 export function DataTable({
   caption,
   headers,
@@ -15,6 +23,11 @@ export function DataTable({
   footer?: ReactNode[];
   className?: string;
 }) {
+  const plainRows = rows.every((row) => row.every(isPlain))
+    ? rows.map((row) => row.map(String))
+    : null;
+  if (plainRows && footer?.every(isPlain)) plainRows.push(footer.map(String));
+
   return (
     <div
       className={cn(
@@ -26,7 +39,14 @@ export function DataTable({
       aria-label={caption}
     >
       <table className="w-full text-sm tabular-nums">
-        <caption className="px-4 pt-4 text-left font-medium">{caption}</caption>
+        <caption className="px-4 pt-4 text-left font-medium">
+          <span className="flex items-center justify-between gap-3">
+            {caption}
+            {plainRows && plainRows.length > 0 && (
+              <CsvButton caption={caption} headers={headers} rows={plainRows} />
+            )}
+          </span>
+        </caption>
         <thead>
           <tr className="border-b border-border text-fg-muted">
             {headers.map((h, i) => (

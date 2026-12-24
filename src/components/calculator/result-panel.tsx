@@ -95,9 +95,10 @@ export function ResultPanel({
         createdAt: Date.now(),
       }),
     );
-    // `inputs` is captured together with `result`, so `result` is the trigger.
+    // Each submit captures a new `inputs` object, so this runs once per
+    // calculation, not when a live result (a countdown) refreshes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result]);
+  }, [inputs]);
 
   function flash(next: Status) {
     setStatus(next);
