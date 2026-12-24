@@ -30,7 +30,8 @@ describe("inHandSalary", () => {
 
   it("caps PF at the wage ceiling and deducts gratuity", () => {
     const r = inHandSalary({ ...base, pf: "ceiling", gratuityInCtc: true });
-    expect(r.employerPf).toBe(21_600);
+    // Basic is ₹50,000 a month, above the ₹25,000 ceiling: 12% × 25,000 × 12.
+    expect(r.employerPf).toBe(36_000);
     expect(r.gratuity).toBeCloseTo(28_860, 6);
   });
 

@@ -37,7 +37,7 @@ export const inHandSalaryCalculator: CalculatorDefinition = {
         label: "PF and gratuity",
         expression: "PF = 12% of basic (each side);  Gratuity ≈ 4.81% of basic",
         explanation:
-          "With the wage ceiling option, PF is limited to 12% of ₹15,000 a month (₹1,800).",
+          "With the wage ceiling option, PF is limited to 12% of ₹25,000 a month (₹3,000), the EPF wage ceiling from 17 September 2026 (₹15,000 before).",
       },
     ],
     example: {

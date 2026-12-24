@@ -29,10 +29,12 @@ export function CsvButton({
     <button
       type="button"
       onClick={download}
+      // Starts with the visible text so voice-control users can say "CSV".
+      aria-label={`CSV: download ${caption}`}
       className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-fg-muted hover:bg-surface-muted hover:text-fg print:hidden"
     >
       <Download className="size-3.5" aria-hidden="true" />
-      CSV<span className="sr-only">: download {caption}</span>
+      CSV
     </button>
   );
 }

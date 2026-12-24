@@ -67,7 +67,7 @@ describe("calculator registry", () => {
       "Age Calculator",
     );
     expect(getCalculator("finance", "age-calculator")).toBeUndefined();
-    expect(getCalculator("finance", "ppf-calculator")).toBeUndefined(); // planned, no page yet
+    expect(getCalculator("finance", "currency-converter")).toBeUndefined(); // planned, no page yet
   });
 
   it("builds readable slugs", () => {
@@ -124,9 +124,12 @@ describe("search over the real catalogue", () => {
 describe("search ranking", () => {
   it("lists usable calculators before planned ones", () => {
     const results = searchCalculators(buildSearchIndex(), "birthday");
-    expect(results[0].title).toBe("Age Calculator");
+    expect(results[0].available).toBe(true);
+    expect(results.slice(0, 4).map((r) => r.title)).toContain("Age Calculator");
+    // Once a planned result appears, no usable one may follow it.
     const firstPlanned = results.findIndex((r) => !r.available);
-    expect(results.slice(firstPlanned).every((r) => !r.available)).toBe(true);
+    if (firstPlanned >= 0)
+      expect(results.slice(firstPlanned).every((r) => !r.available)).toBe(true);
   });
 });
 

@@ -35,6 +35,14 @@ const forms = {
   travel: dynamic(() => import("./travel/form")),
   education: dynamic(() => import("./education/form")),
   construction: dynamic(() => import("./construction/form")),
+  dates: dynamic(() => import("./dates/form")),
+  basicMath: dynamic(() => import("./basic-math/form")),
+  percentages: dynamic(() => import("./percentages/form")),
+  financeMore: dynamic(() => import("./finance-more/form")),
+  business: dynamic(() => import("./business/form")),
+  digital: dynamic(() => import("./digital/form")),
+  everyday: dynamic(() => import("./everyday/form")),
+  advancedMath: dynamic(() => import("./advanced-math/form")),
 };
 
 export type FormKey = keyof typeof forms;

@@ -20,6 +20,14 @@ import { dateDifferenceCalculator } from "./date-difference/definition";
 import { scientificCalculator } from "./scientific/definition";
 import { standardCalculator } from "./standard/definition";
 import { converterDefinitions } from "./unit-converters/definitions";
+import { ageCalculators, dateTimeCalculators } from "./dates/definitions";
+import { basicMathCalculators } from "./basic-math/definitions";
+import { percentagesCalculators } from "./percentages/definitions";
+import { financeMoreCalculators } from "./finance-more/definitions";
+import { businessCalculators } from "./business/definitions";
+import { digitalCalculators } from "./digital/definitions";
+import { everydayCalculators } from "./everyday/definitions";
+import { advancedMathCalculators } from "./advanced-math/definitions";
 import { plannedCalculators } from "./catalogue";
 import { categories } from "./categories";
 import { percentageCalculator } from "./percentage/definition";
@@ -59,6 +67,15 @@ export const implementedCalculators: CalculatorDefinition[] = [
   ...travelCalculators,
   ...educationCalculators,
   ...constructionCalculators,
+  ...ageCalculators,
+  ...dateTimeCalculators,
+  ...basicMathCalculators,
+  ...percentagesCalculators,
+  ...financeMoreCalculators,
+  ...businessCalculators,
+  ...digitalCalculators,
+  ...everydayCalculators,
+  ...advancedMathCalculators,
 ];
 
 const implementedBySlug = new Map(

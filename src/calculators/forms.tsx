@@ -1,3 +1,11 @@
+import { advancedMathSpecs } from "./advanced-math/specs";
+import { everydaySpecs } from "./everyday/specs";
+import { digitalSpecs } from "./digital/specs";
+import { businessSpecs } from "./business/specs";
+import { financeMoreSpecs } from "./finance-more/specs";
+import { percentagesSpecs } from "./percentages/specs";
+import { basicMathSpecs } from "./basic-math/specs";
+import { datesSpecs } from "./dates/specs";
 import { constructionSpecs } from "./construction/specs";
 import { educationSpecs } from "./education/specs";
 import type { FormKey, FormRef } from "./form-loader";
@@ -19,6 +27,14 @@ const formulaDomains: [Record<string, unknown>, FormKey][] = [
   [travelSpecs, "travel"],
   [educationSpecs, "education"],
   [constructionSpecs, "construction"],
+  [advancedMathSpecs, "advancedMath"],
+  [everydaySpecs, "everyday"],
+  [digitalSpecs, "digital"],
+  [businessSpecs, "business"],
+  [financeMoreSpecs, "financeMore"],
+  [percentagesSpecs, "percentages"],
+  [basicMathSpecs, "basicMath"],
+  [datesSpecs, "dates"],
 ];
 
 const statsViews: Record<string, StatsView> = {

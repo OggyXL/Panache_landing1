@@ -53,7 +53,8 @@ export function parseInputs(
   const errors: Record<string, string> = {};
 
   for (const input of inputs) {
-    const value = (raw[input.id] ?? "").trim();
+    const untrimmed = raw[input.id] ?? "";
+    const value = untrimmed.trim();
     if (input.kind === "select") {
       const allowed = input.options.some((o) => o.value === value);
       choices[input.id] = allowed ? value : input.default;
@@ -69,7 +70,7 @@ export function parseInputs(
         errors[input.id] =
           `${label} must be at most ${fmt(input.maxLength)} characters`;
       // Inner whitespace is kept (lists, matrices); only the ends are trimmed.
-      else choices[input.id] = value;
+      else choices[input.id] = input.keepWhitespace ? untrimmed : value;
     } else if (isDateTime(input)) {
       if (validDateTime(input.kind, value)) choices[input.id] = value;
       else

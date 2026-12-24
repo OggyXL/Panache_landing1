@@ -84,6 +84,14 @@ describe("text, date and time inputs", () => {
     });
   });
 
+  it("keeps surrounding spaces only when asked", () => {
+    const r = parseInputs(
+      [{ id: "t", label: "Text", kind: "text", keepWhitespace: true }],
+      { t: " hi " },
+    );
+    expect(r.ok && r.choices.t).toBe(" hi ");
+  });
+
   it("rejects impossible dates and times and long text", () => {
     const r = parseInputs(inputs, {
       t: "toolong",

@@ -254,8 +254,9 @@ export function ResultPanel({
                   Calculation steps
                 </summary>
                 <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-fg-muted">
-                  {result.steps.map((step) => (
-                    <li key={step}>{step}</li>
+                  {result.steps.map((step, i) => (
+                    // Steps are a fixed ordered list and may repeat a line.
+                    <li key={i}>{step}</li>
                   ))}
                 </ol>
               </details>

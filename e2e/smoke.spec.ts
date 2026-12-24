@@ -15,10 +15,11 @@ test("home page lists categories and searches calculators", async ({
     .last();
   await search.fill("birthday");
   await expect(
-    page.getByRole("option", { name: /Age Calculator/ }),
+    page.getByRole("option", { name: /^Age Calculator/ }),
   ).toBeVisible();
+  // Enter opens the top result: the exact title match.
   await search.press("Enter");
-  await expect(page).toHaveURL(/\/age\/age-calculator$/);
+  await expect(page).toHaveURL(/\/age\/birthday-calculator$/);
 });
 
 test("age calculator computes an age against a fixed date", async ({

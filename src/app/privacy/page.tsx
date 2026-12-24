@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <InfoPage title="Privacy Policy" href="/privacy" updated="23 December 2026">
+    <InfoPage title="Privacy Policy" href="/privacy" updated="24 December 2026">
       <p>
         This policy explains what information {siteConfig.name} (
         {siteConfig.url.replace(/^https?:\/\//, "")}) handles when you use the
@@ -38,7 +38,12 @@ export default function PrivacyPage() {
           results. Financial and health calculations are not added to history
           automatically; they are kept only when you press Save;
         </li>
-        <li>recent conversions and keypad calculations.</li>
+        <li>recent conversions and keypad calculations;</li>
+        <li>
+          copies of the pages you have visited, kept by the site&apos;s service
+          worker so that calculators also work offline. They contain only the
+          public page, never the values you enter.
+        </li>
       </ul>
       <p>
         You can delete history entries one by one or all at once on the{" "}

@@ -168,13 +168,17 @@ export function magnitude(a: Dec): number {
 }
 
 /** Round to `sig` significant figures. */
-export function roundSignificant(a: Dec, sig: number, mode: RoundingMode) {
-  if (isZero(a)) return a;
+export function roundSignificant(
+  a: Dec,
+  sig: number,
+  mode: RoundingMode,
+): { rounded: Dec; places: number } {
+  if (isZero(a)) return { rounded: a, places: sig - 1 };
   const places = sig - 1 - magnitude(a);
   const r = roundTo(a, places, mode);
   // Rounding can carry into a new leading digit (9.996 → 10.00), so the
   // number of places to show is measured on the rounded value (10.0).
-  return { rounded: r, places: sig - 1 - magnitude(r) };
+  return { rounded: normalize(r), places: sig - 1 - magnitude(r) };
 }
 
 /** Indian digit grouping for an unsigned integer string: 12,34,567. */

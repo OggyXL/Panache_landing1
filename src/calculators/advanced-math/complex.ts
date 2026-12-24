@@ -13,6 +13,10 @@ const NUMBER = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i;
  * Terms are summed, so "1 + 2 + 3i" is 3 + 3i. "i4" and "4*i" also work.
  */
 export function parseComplex(text: string): Complex {
+  if (/[\d.]\s+[\d.]/.test(text))
+    throw new Error(
+      `Put a + or − between the parts of "${text.trim()}", e.g. 3 + 4i`,
+    );
   const s = text
     .replace(/[−–]/g, "-")
     .replace(/\s+/g, "")

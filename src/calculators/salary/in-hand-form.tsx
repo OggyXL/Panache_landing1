@@ -158,7 +158,7 @@ export default function InHandSalaryForm() {
             <Select id="pf" {...form.bind("pf")}>
               <option value="full">12% of basic</option>
               <option value="ceiling">
-                12% of basic, capped at ₹15,000 wage (₹1,800/month)
+                12% of basic, capped at ₹25,000 wage (₹3,000/month)
               </option>
               <option value="none">No PF</option>
             </Select>

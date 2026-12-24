@@ -110,8 +110,8 @@ export function divisionSteps(value: bigint, base: number): DivisionStep[] {
   return steps;
 }
 
-/** Positional terms of a number in `base`: digit × base^position. */
-export function positionalTerms(digits: string, base: number) {
+/** Non-zero digits of a number with their positions (digit × base^position). */
+export function positionalTerms(digits: string) {
   const s = digits.replace(/^-/, "");
   return s
     .split("")
@@ -433,7 +433,8 @@ const PREFIX_POWER: Record<string, number> = { k: 1, m: 2, g: 3, t: 4, p: 5 };
  */
 export function unitBits(token: string): number {
   const t = token.trim();
-  if (/^bytes?$/i.test(t)) return 8;
+  if (t === "B" || /^bytes?$/i.test(t)) return 8;
+  if (t === "b") return 1;
   if (/^bits?$/i.test(t)) return 1;
   const m = /^([kmgtp])(i?)([bB])$/i.exec(t);
   if (!m) throw new Error(`Unknown unit "${token}" (use e.g. KB, MiB, GB, Mb)`);

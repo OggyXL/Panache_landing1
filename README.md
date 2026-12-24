@@ -11,6 +11,7 @@ The product spec and roadmap are in [`feture.txt`](./feture.txt).
 - [x] **Phase 3, Financial calculators:** EMI/loan (5 variants), interest (simple, compound), SIP, lumpsum, FD, RD, GST, income tax, old vs new regime, HRA, in-hand salary, salary converter
 - [x] **Phase 4, Advanced calculators:** 75 geometry, statistics, health, travel, education and construction/electrical calculators (driving and walking distance stay "Coming soon": they need a routing service)
 - [x] **Phase 5, Advanced functionality:** search page with category filters, calculation history, favorites and recently used, share links that reopen a calculation, print / save as PDF, keyboard shortcuts
+- [x] **Full catalogue:** 223 of 226 calculators are live across all 16 categories. Currency converter (needs live exchange rates) and driving and walking distance (need a routing service) stay "Coming soon", because core calculations must not depend on an external API.
 - [x] **Phase 6, Quality and optimisation:** coverage thresholds, WCAG 2.2 AA audits (axe) in both themes, SEO and link audit of the built site, per-calculator code splitting, security headers and CSP, CI workflow
 
 ## Getting started
@@ -77,7 +78,11 @@ e2e/                            Playwright tests
 
 ## Adding a calculator
 
-Most simple calculators don't need their own form. Describe the inputs, "solve for" modes and a pure `compute` function in a domain's `specs.ts` (see `src/calculators/formula/types.ts`), and the shared `FormulaForm` renders, validates and lays out results. Every mode must include an `example` input, which `formula/specs.test.ts` runs automatically. Write a dedicated form only for unusual inputs (data lists, editable rows).
+Most calculators don't need their own form. Describe the inputs, "solve for" modes and a pure `compute(numbers, strings, ctx)` function in a domain's `specs.ts` (see `src/calculators/formula/types.ts`), and the shared `FormulaForm` renders, validates and lays out results. Inputs can be numbers, selects, text (single or multi-line, e.g. fractions, matrices, IP addresses), dates, times or date-times. `ctx` provides `today`, `now` and a `random` source, so compute functions never touch the clock or `Math.random` and stay testable. Set `live: true` for countdowns that tick every second.
+
+Every mode must include an `example` input. Each domain's `specs.test.ts` calls `describeSpecs()` (`formula/check-specs.ts`), which runs every example, tries every option of every select, and checks the results are well-formed. Write a dedicated form only for unusual UI (keypads, editable rows).
+
+New domains: put `logic.ts`, `logic.test.ts`, `specs.ts`, `specs.test.ts`, `definitions.ts` and a three-line `form.tsx` in `src/calculators/<domain>/`, then add the form to `form-loader.tsx`, the specs to `forms.tsx` and the definitions to `registry.ts`.
 
 For a calculator with its own form:
 
@@ -108,6 +113,10 @@ Indian tax rules live in one place so they cannot silently go stale:
 
 - `src/calculators/income-tax/rules.ts`: financial year label and dates, slabs for both regimes, standard deduction, 87A rebate, surcharge, cess, deduction limits and HRA 50% cities. Currently **FY 2026-27** (Budget 2026 left the FY 2025-26 slabs unchanged).
 - `src/calculators/gst/logic.ts`: GST rate presets (5%, 18% and 40% since 22 September 2025, plus 0%, 0.25% and 3%).
+- `src/calculators/finance-more/rules.ts` (`lastReviewed`): PPF rate (set quarterly by the government), EPF interest rate (per FY) and wage ceiling (₹25,000 since 17 September 2026), gratuity and leave-encashment exemption limits, TDS sections, thresholds and rates for FY 2026-27 (Income-tax Act 2025 numbering alongside the old sections), and state professional tax slabs.
+- `src/calculators/salary/logic.ts`: `EPF_WAGE_CEILING`, which must match the EPF rules above.
+
+Rates that change are also editable inputs on the page, so users can override a default that has gone stale. Review `rules.ts` each quarter (PPF) and after each Budget.
 
 After each Union Budget, update `rules.ts` (including `start`, `end` and `lastReviewed`) and the expected values in `income-tax/logic.test.ts`. Tax pages state the applicable year, and once `end` has passed they show a warning that the rules may be out of date.
 
@@ -138,4 +147,6 @@ npm run build && npm run audit && PLAYWRIGHT_SKIP_BUILD=1 npm run test:e2e
 - Tailwind CSS v4. Design tokens (light/dark) are in `src/app/globals.css`, and dark mode is class-based.
 - Theme preference is stored in `localStorage` and applied before first paint.
 - Keyboard shortcuts are listed in `src/lib/shortcuts.ts` and shown with `?`. Single letters (F, C, L, S, P, H) only fire when focus is not in a field, and keypad calculators claim their own keys first.
+- **Offline and install:** `public/sw.js` (registered in production by `components/layout/service-worker.tsx`) caches visited pages network-first and hashed assets cache-first, so calculators you have opened work offline, and the site can be installed as an app (manifest with 192/512 px and maskable icons). Bump `VERSION` in `sw.js` when changing its caching logic.
+- **CSV:** any result table of plain text gets a CSV download (`lib/csv.ts`, with spreadsheet-formula injection guarded).
 - "PDF" uses the browser's print dialog ("Save as PDF"), with print styles in `globals.css`, so no PDF library ships to users.

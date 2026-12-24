@@ -104,6 +104,9 @@ export interface Elimination {
   swaps: number;
 }
 
+/** "3 × " or "" for 1, used in row-operation text. */
+const times = (x: Q) => (x.n === x.d ? "" : `${fq(x)} × `);
+
 const fq = (x: Q) => (x.d === BigInt(1) ? formatQ(x) : `(${formatQ(x)})`);
 
 /**
@@ -152,7 +155,10 @@ export function eliminate(
       if (!reduced && i < r) continue;
       const factor = div(m[i][c], m[r][c]);
       m[i] = m[i].map((x, j) => sub(x, mul(factor, m[r][j])));
-      log(`R${i + 1} → R${i + 1} − ${fq(factor)} × R${r + 1}`);
+      const negative = factor.n < BigInt(0);
+      log(
+        `R${i + 1} → R${i + 1} ${negative ? "+" : "−"} ${times(negative ? neg(factor) : factor)}R${r + 1}`,
+      );
     }
     pivots.push(c);
     r++;

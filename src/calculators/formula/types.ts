@@ -61,6 +61,8 @@ export interface TextInput extends BaseInput {
   /** Monospace, no spell-check: codes, binary, matrices. */
   code?: boolean;
   maxLength?: number;
+  /** Keep leading and trailing spaces (e.g. text to ASCII codes). */
+  keepWhitespace?: boolean;
 }
 
 /** Date ("YYYY-MM-DD"), time ("HH:MM") or local date-time. */

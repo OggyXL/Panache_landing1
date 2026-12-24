@@ -6,8 +6,11 @@ import {
 } from "../income-tax/logic";
 import { TAX_RULES, type Regime } from "../income-tax/rules";
 
-/** Statutory EPF wage ceiling (₹15,000 basic per month). */
-export const EPF_WAGE_CEILING = 15_000;
+/**
+ * Statutory EPF wage ceiling per month: ₹25,000 from 17 September 2026
+ * (S.O. 5109(E), Code on Social Security, 2020; previously ₹15,000).
+ */
+export const EPF_WAGE_CEILING = 25_000;
 export const EPF_RATE = 12;
 /** Gratuity provision commonly built into CTC: 15/26 ÷ 12 ≈ 4.81% of basic. */
 export const GRATUITY_RATE = 4.81;

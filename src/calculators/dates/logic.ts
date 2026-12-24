@@ -14,7 +14,6 @@ import {
   dayNumber,
   daysInMonth,
   isLeapYear,
-  monthsAndDaysBetween,
   parseISODate,
   weekdayOf,
   WEEKDAYS,
