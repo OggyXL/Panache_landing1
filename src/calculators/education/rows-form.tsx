@@ -62,9 +62,10 @@ const config: Record<
   },
 };
 
-let nextKey = 1;
-const blank = (kind: RowsKind, i: number): Row => ({
-  key: nextKey++,
+// Keys are numbered within each form (never from a module-wide counter), so
+// the server and the browser render the same ids and hydration matches.
+const blank = (kind: RowsKind, i: number, key = i + 1): Row => ({
+  key,
   name: `${config[kind].item} ${i + 1}`,
   a: "",
   b: kind === "marks" ? "100" : "",
@@ -94,7 +95,7 @@ function decodeRows(text: string | undefined): Row[] | null {
           item.length === 3 &&
           item.every((v) => typeof v === "string"),
       )
-      .map(([name, a, b]) => ({ key: nextKey++, name, a, b }));
+      .map(([name, a, b], i) => ({ key: i + 1, name, a, b }));
     return rows.length > 0 ? rows : null;
   } catch {
     return null;
@@ -388,7 +389,16 @@ export default function RowsForm({ kind }: { kind: RowsKind }) {
             size="sm"
             className="mt-3"
             disabled={rows.length >= 50}
-            onClick={() => setRows((rs) => [...rs, blank(kind, rs.length)])}
+            onClick={() =>
+              setRows((rs) => [
+                ...rs,
+                blank(
+                  kind,
+                  rs.length,
+                  Math.max(0, ...rs.map((r) => r.key)) + 1,
+                ),
+              ])
+            }
           >
             <Plus className="size-4" aria-hidden="true" />
             Add {cfg.item.toLowerCase()}
